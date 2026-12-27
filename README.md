@@ -66,12 +66,15 @@ The dimension remains fixed, but the coefficient space can depend on the list.
 For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ on the closed time interval, with $(1,t,t^2,f)$ ECT and both coefficients in its span. Their equation has a bounded return domain $\mathcal D=(\alpha,\beta)$ and realizes two infinite sequences:
 
 $$
-\begin{gathered}
-\alpha<\cdots<r_{-,2}<r_{-,1}<0<r_{+,1}<r_{+,2}<\cdots<\beta,\\
-r_{-,n}\downarrow\alpha,\qquad r_{+,n}\uparrow\beta,\qquad m(0)=M,\\
-m(r_{\theta,n})=k_{\theta,n},\qquad
-\sigma(r_{\theta,n})=s_{\theta,n}.
-\end{gathered}
+\alpha \lt \cdots \lt r_{-,2} \lt r_{-,1} \lt 0 \lt r_{+,1} \lt r_{+,2} \lt \cdots \lt \beta.
+$$
+
+$$
+r_{-,n}\downarrow\alpha,\quad r_{+,n}\uparrow\beta,\quad m(0)=M.
+$$
+
+$$
+m(r_{\theta,n})=k_{\theta,n},\quad \sigma(r_{\theta,n})=s_{\theta,n}.
 $$
 
 Both sequences consist of isolated closed initial values. They approach the finite endpoints of the open real return domain, not an interior point. This is a **subsequence prescription**; other limit cycles may intervene.
