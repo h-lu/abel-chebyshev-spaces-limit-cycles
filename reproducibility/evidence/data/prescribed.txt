@@ -1,0 +1,20 @@
+A = gamma^2 epsilon (u^3+u+c p((1-u^2)/2)), B = gamma (u+epsilon c b)
+Interval [-1,1]. N = 12 degree = 22 gamma = 1
+m = 128 denominator 2^m for b and p
+numerator of b: -62060525560517
+numerators of p in ascending order: -354204962263451596248530260695 88886209184956112265944365815729 -5511635879790758316010752761136766 147704682531008762843057129450289832 -2126787937092897646624570845499077562 18340941905457334754958927535797251902 -100269757471074807820829837083950284519 356116675894071767629274180079644859048 -819283176336328969308665736612266940425 1177766279513501848417808055072953936169 -961494354676043410388249562301969636963 340282366920938463463374607431768211456
+unweighted monic norm squared: 131072/3112897815792828194230125
+c = 10^-16, delta = 10^-86, epsilon = 10^-2064
+[-1153/1536,-1151/1536] one simple root, normalized displacement increasing
+[-961/1536,-959/1536] one simple root, normalized displacement decreasing
+[-769/1536,-767/1536] one simple root, normalized displacement increasing
+[-577/1536,-575/1536] one simple root, normalized displacement decreasing
+[-385/1536,-383/1536] one simple root, normalized displacement increasing
+[-193/1536,-191/1536] one simple root, normalized displacement decreasing
+[191/1536,193/1536] one simple root, normalized displacement increasing
+[383/1536,385/1536] one simple root, normalized displacement decreasing
+[575/1536,577/1536] one simple root, normalized displacement increasing
+[767/1536,769/1536] one simple root, normalized displacement decreasing
+[959/1536,961/1536] one simple root, normalized displacement increasing
+[1151/1536,1153/1536] one simple root, normalized displacement decreasing
+Complete list: 6 positive and 6 negative hyperbolic cycles and a double zero at the origin.

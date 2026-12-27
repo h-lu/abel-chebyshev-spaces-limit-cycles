@@ -1,0 +1,10 @@
+A: both affine normalizations, monomial and product-rule determinants j=1..7
+A: centered even prefixes on a cubic in s, signed derivative for both signs of u
+B: simple crossing signs and full third derivative of (4.1) on each half
+C: analytic division before differentiation, even-row weight and triangular
+   change in (5.9) for m=1,3,9, without evaluating the moments
+C: jets of H and I, orders after squaring, target 2^k D, undoing the scale
+   (m,k) = (1,1), (2,5), (9,1), (9,4), (10,7), (13,17)
+   For m >= 9 in these cases, old-row remainder, real budget and (6.5) scaling
+C: Laplace kernel derivative and 36 symbolic Bernstein difference integrals
+Finite algebra checks only. All general results depend on the analytic proofs.

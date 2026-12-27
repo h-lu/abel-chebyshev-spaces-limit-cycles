@@ -1,0 +1,1790 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\DeclareMicrotypeSet{latintext}{encoding={T1},family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{latintext}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{contintegraldisplay}{222E}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{hatwide}{005E}
+  \pdfglyphtounicode{tildewide}{007E}
+\fi
+\hypersetup{hidelinks,bookmarksdepth=2,pdfauthor={Haibo Lu},
+  pdftitle={Limit cycles of Abel equations in Chebyshev spaces of dimension four and higher}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Abel equations in Chebyshev spaces]{Limit cycles of Abel
+equations in Chebyshev spaces of dimension four and higher}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\date{}
+\subjclass[2020]{Primary 34C07, 34C25}
+\keywords{Abel equation, limit cycle, extended Chebyshev system,
+return map, multiplicity}
+\begin{abstract}
+Huang, Tian and Zhao asked whether the dimension of a common
+extended Chebyshev space for the coefficients of a reduced Abel
+equation bounds the number of limit cycles. We prove that no such
+bound holds in any dimension $d\ge4$, even for polynomial spaces
+with a positive generator. In dimension four we adjoin a polynomial
+to $1,t,t^2$ for each finite list of distinct nonzero real numbers.
+We realize exactly these nonzero closed initial values with arbitrary
+multiplicities and any multiplicity at least two at zero.
+In dimension four we also construct a smooth equation with infinitely
+many isolated closed solutions whose initial values approach both
+ends of a bounded return domain. In another smooth equation the
+return is defined on the real line and its nonzero fixed points form
+a positive sequence tending to infinity with prescribed multiplicities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+If every nonzero linear combination of the coefficients of an
+Abel equation has at most three zeros, how many limit cycles can
+the equation have? We consider
+\begin{equation}\label{eq:abel}
+ x'=A(t)x^3+B(t)x^2,\qquad 0\le t\le T,
+\end{equation}
+where $T>0$ and $A,B$ are continuous and real. Following
+Huang, Tian and Zhao \cite[\S1]{HTZ}, we call a solution
+\emph{closed} if it exists on $[0,T]$ and $x(T)=x(0)$.
+A \emph{limit cycle} is an isolated closed solution.
+The coefficients need not have equal values at the two endpoints.
+
+Huang, Tian and Zhao \cite[Theorem~1]{HTZ} proved a sharp bound of
+two nonzero limit cycles, counted with multiplicity, when $A,B$
+belong to a common three-dimensional extended Chebyshev space with
+a positive generator. In their version of the Smale--Pugh problem
+\cite[question after Theorem~4]{HTZ} they ask for a bound depending
+only on the dimension, starting with dimension four.
+For every fixed $d\ge4$ we obtain arbitrarily many simple nonzero
+cycles by varying the $d$-dimensional polynomial space
+(Corollary~\ref{cor:dimension}). In dimension four we can prescribe
+the entire finite list. With smooth coefficients a single equation
+can have infinitely many limit cycles.
+
+\subsection{The coefficient space and the finite prescription}
+For the coefficient space we follow \cite[\S1]{HTZ}, counting zeros
+on $[0,T)$ and requiring the first generator $f_0$ to be positive
+on $[0,T]$. The zero bounds in our examples hold on the closed
+interval. Derivatives at endpoints are one-sided. A zero at which all
+derivatives through order $j$ vanish counts at least $j+1$ times.
+
+\begin{definition}\label{def:et}
+Linearly independent functions $f_0,\ldots,f_n$ in
+$C^n[0,T)\cap C[0,T]$ form an \emph{extended Chebyshev system}
+(ET) on $[0,T)$ if every nonzero member of their span has at most
+$n$ zeros there, counting multiplicities. The system is
+\emph{extended complete Chebyshev} (ECT) if the bound is $j$ for
+the span of $f_0,\ldots,f_j$ for each $0\le j\le n$. On $[0,T]$
+we require $C^n$ regularity and count zeros also at $T$.
+\end{definition}
+
+To count closed solutions, let $\Pi(r)=x(T,r)$ be the return
+of the solution with $x(0,r)=r$.
+Its domain $\cD$ consists of all $r\in\R$ for which this solution
+exists on $[0,T]$. At an isolated fixed point $r$ let $m(r)$ be
+the order of vanishing of $\Pi-\id$ there. A simple fixed point is
+hyperbolic. Since $\Pi(0)=0$ and $\Pi'(0)=1$, we count zero separately.
+
+The restriction $m(0)\ge2$ is sufficient for any finite prescription.
+Where $A,B$ are differentiable, write $W=AB'-A'B$.
+
+\begin{mainthm}\label{thm:finite}
+Let $T>0$ and $k\ge0$. Given $k$ distinct nonzero real numbers
+$r_1,\ldots,r_k$ and integers $m_0\ge2$, $m_i\ge1$ for $1\le i\le k$,
+put
+\[
+ N=m_0-2+\sum_{i=1}^k m_i.
+\]
+There is a polynomial $f$ of degree at most $\max(3,2N-2)$ for
+which $(1,t,t^2,f)$ is ECT on $[0,T]$ and there are $A,B$ in its
+span such that the fixed points of $\Pi$ are exactly
+$0,r_1,\ldots,r_k$, of orders $m_0,m_1,\ldots,m_k$, respectively.
+If $N\ge1$, we can require simultaneously that
+\begin{itemize}
+\item $A,B$ are strictly increasing with distinct simple interior
+zeros and $B$ is affine,
+\item every nonzero member of $\Span(A,B)$ takes both signs and
+some member has three simple interior zeros,
+\item $W$ has just one zero, simple and interior.
+\end{itemize}
+\end{mainthm}
+
+By allowing the polynomial degree to grow, Lins Neto \cite{LinsNeto}
+obtained at least $K$ cycles for any $K\ge1$, as recalled in
+\cite[\S1, after (2)]{HTZ}.
+In Theorem~\ref{thm:finite} we can choose a new fourth polynomial
+$f$ for each list. Its degree may grow even though $f$ can be as
+close to $t^3$ as desired in any fixed $C^q$ norm. Bounds for fixed
+degrees of $A$ and $B$ in $t$, including the sharp count when both
+degrees are at most three, are separate questions.
+
+In \cite[Problem~1]{HTZ2} the same dimension question for
+\eqref{eq:abel} concerns ordinary Chebyshev systems on $[0,T)$,
+still continuous up to $T$ with $f_0>0$ on $[0,T]$. Only distinct
+zeros count in this condition. Since ET implies it, taking $m_i=1$
+for $i\ge1$ in Theorem~\ref{thm:finite} gives a negative answer.
+
+In a three-dimensional ET space, $A,B\in C^2[0,T)$. If they are
+independent and $W(t_0)=0$ there, some nonzero $g\in\Span(A,B)$
+satisfies $g(t_0)=g'(t_0)=0$. The ET bound gives $g''(t_0)\ne0$
+and excludes other zeros on $[0,T)$. Hence $g$ has constant weak sign
+on $[0,T]$ by Taylor's theorem and continuity at $T$, as in the proof
+of \cite[Proposition~8]{HTZ}. For smooth $A,B$ this gives at most
+one nonzero cycle by \cite[Theorem~A]{AGG}. With three zeros allowed,
+a double zero leaves room for a sign change. Theorem~\ref{thm:finite}
+realizes arbitrary finite counts with just one simple zero of $W$.
+
+On $[-1,1]$ we perturb $x'=ux^2$. Since its solutions are even,
+an odd cubic in the perturbation of $A$ can keep the third derivative
+positive without affecting the first variation of the return. We use
+the even part to interpolate a Cauchy integral of the type studied
+by Briskin and Yomdin \cite{BrY} and obtained in
+\cite[Lemma~3.2]{HTZ2} for $p=2$, $q=3$.
+
+For these powers Huang, Tian and Zhao \cite[Theorem~2.1(iii)]{HTZ2}
+bound the number of roots $r\ne0$ of a nontrivial first variation
+in the unperturbed domain, counting multiplicities. In each truncation
+of their sequence of analytic generators, take the even parts in order
+and omit the identically zero terms. Hypothesis (H$_2$) requires this
+list to be a complete Chebyshev system. In our variables, each nontrivial
+combination of its first $j$ members must have at most $j-1$ distinct
+isolated zeros on $(0,1)$. For $N\ge4$ the ordered basis $(1,u,u^2,f)$
+of \eqref{eq:finite} with the interpolating polynomial from Lemma~\ref{lem:interpolate}
+fails this test at $j=3$. We adjust the interpolation for the actual
+return and exclude closed solutions escaping every compact subset
+of the unperturbed domain.
+
+\subsection{Infinite sets of closed initial values}
+For a fixed equation, the return is analytic on an open interval.
+If it is the identity near zero we call the equation a \emph{center}.
+Otherwise the fixed points form a discrete, hence at most countable,
+set. The infinite families of \cite[Theorem~6.1]{FRY} concern complex
+solutions continued along paths which may vary with the solution.
+Here each closed solution traverses the same real interval.
+
+At a fixed point $r$ of order $k$ we call the sign of the coefficient
+of $(s-r)^k$ in $\Pi(s)-s$ the \emph{leading sign}. For each choice
+of orders and signs along two infinite sequences we construct one
+smooth equation.
+
+\begin{mainthm}\label{thm:infinite}
+Fix $T>0$ and an integer $M\ge2$. For each $\theta=\pm1$ let
+$k_{\theta,n}\ge1$ be integers and $s_{\theta,n}\in\{-1,1\}$,
+$n\ge1$. There are smooth $f,A,B$ on $[0,T]$ with
+$(1,t,t^2,f)$ ECT there and $A,B$ in its span such that
+$\cD$ is bounded and $m(0)=M$. On each side $\sgn r=\theta$ there
+is a sequence of limit cycles of orders $k_{\theta,n}$ and leading
+signs $s_{\theta,n}$ whose initial values tend monotonically to the
+corresponding endpoint of $\cD$.
+\end{mainthm}
+
+Theorem~\ref{thm:infinite} prescribes subsequences. One equation
+can have infinitely many cycles of each order on both sides of zero.
+Other cycles may intervene. Between two simple positive fixed points
+with the same leading sign, $\Pi-\id$ must vanish again by continuity.
+
+In a different smooth equation we obtain a complete list tending to
+infinity, with prescribed orders and strict lower bounds on positions.
+
+\begin{mainthm}\label{thm:halfopen}
+Given $T>0$, integers $k_n\ge1$ and numbers $L_n>0$ for $n\ge1$,
+there are $f,A,B$ smooth on $[0,T]$ and real analytic on $[0,T)$
+with $(1,t,t^2,f)$ ECT on $[0,T]$ and $A,B$ in its span such that
+$\cD=\R$ and $m(0)=2$. The nonzero closed initial values are
+exactly a strictly increasing sequence $r_n\to+\infty$ with
+\[
+ r_n>L_n,\qquad m(r_n)=k_n,\qquad
+ \text{leading sign at }r_n=(-1)^{k_1+\cdots+k_n}.
+\]
+Both coefficients are strictly increasing with distinct simple
+interior zeros, $A$ is affine, and $W$ has just one zero, simple
+and interior.
+\end{mainthm}
+
+In both infinite constructions we match two solutions at an interior
+time. For Theorem~\ref{thm:infinite} we vary the equation near that
+time, where a solution can escape to infinity. Different powers of
+the reciprocal amplitude distinguish the two signs.
+For Theorem~\ref{thm:halfopen} we vary the equation near $T$.
+The function $H$ in \eqref{eq:onecontact} is the sum of a monomial
+and an integral with a square-root kernel. By counting its zeros we
+control the sign between successive contacts while preserving the
+earlier multiplicities.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:returns} relates multiplicities to the two ways
+of matching solutions. Section~\ref{sec:prescribe} proves
+Theorem~\ref{thm:finite} by interpolation and estimates at both ends
+of the return domain. In Section~\ref{sec:infinite} we prove
+Theorem~\ref{thm:infinite} by varying the two maps from the interior
+time to the endpoints. For Theorem~\ref{thm:halfopen},
+Section~\ref{sec:analytic} constructs a polynomial equation with
+high order contact at infinity. Section~\ref{sec:exhaustion} splits
+off one finite contact at a time.
+
+\noindent\textbf{Conventions and notation.}
+All spans are real. Smooth means $C^\infty$. A jet through order $j$
+includes the value and all derivatives through order $j$.
+We write $[z^j]F$ for a Taylor coefficient. We use increasing affine
+changes of time, multiplying both coefficients by the derivative
+of the old time with respect to the new one.
+\section{The real return and matching at an interior time}\label{sec:returns}
+The finite prescription requires control up to the ends of $\cD$.
+For the infinite prescriptions the ends themselves determine where
+the cycles accumulate. We first record the properties of the return
+needed in both settings.
+
+\begin{proposition}\label{prop:return}
+For \eqref{eq:abel} with continuous $A,B$ the domain $\cD$ is an
+open interval containing zero. On $\cD$ the return is real analytic, $\Pi'>0$ and
+\begin{equation}\label{eq:reduced}
+ \Pi(r)-r=r\Pi(r)G(r),\qquad
+ G(r)=\int_0^T \big(B(t)+A(t)x(t,r)\big)\dd t.
+\end{equation}
+Either $\Pi=\id$ throughout $\cD$, or every fixed point is isolated.
+In the latter case $m(0)=2+\ord_0 G$, $m(r)=\ord_r G$ at nonzero
+fixed points, and accumulation is possible only at the ends of $\cD$.
+\end{proposition}
+
+\begin{proof}
+Continuous dependence gives openness. By uniqueness, solutions
+with intermediate initial values stay between any two solutions
+defined on $[0,T]$ and thus exist throughout that interval. In
+particular $x(t,r)$ retains the sign of $r$.
+At a finite endpoint of $\cD$ the maximum of $|x(t,r)|$ tends to
+infinity. A bounded subsequence would have uniformly bounded
+derivatives and yield a solution at the endpoint by compactness.
+
+Along each real solution we can cover $[0,T]$ by finitely many short
+intervals on which complex Picard iteration converges uniformly for
+nearby initial values. The iterates are holomorphic in those data.
+This proves real analyticity, also jointly in parameters on which
+the coefficients depend analytically in the uniform norm. The
+variational equation gives
+\[
+ \Pi'(r)=\exp\int_0^T(3Ax^2+2Bx)\dd t.
+\]
+For $r\ne0$ we integrate $(1/x)'=-Ax-B$ to obtain
+\eqref{eq:reduced}, which extends to zero. Now $\Pi'(0)=1$,
+so $r\Pi(r)$ has order two at zero. The remaining assertions
+follow from the identity theorem.
+\end{proof}
+
+In particular $G(0)=\int_0^T B\dd t$. If $A,B$ are dependent,
+write $x'=p(t)F(x)$ with $F(x)=a_3x^3+a_2x^2$. Outside the
+equilibria, $\int_r^{x(t,r)}\dd s/F(s)=\int_0^t p(\tau)\dd\tau$.
+Thus either the return is the identity or only equilibria close.
+To obtain more than one nonzero cycle we need independent
+coefficients.
+
+\subsection{Outward and inward integration}
+We now give two ways of comparing solution arcs without continuing
+them through a singularity. In time $-1\le u\le c$ with $c>0$,
+fix a sign $\theta=\pm1$ and put $v=1/|x|$. Then
+\[
+ x=\theta/v,\qquad \frac{\dd v}{\dd u}=-\frac{A(u)}v-\theta B(u).
+\]
+Let $Y_L$ and $Y_R$ be the maps taking the starting value of $v$
+to its terminal value on $[-1,0]$ and $[0,c]$, respectively.
+We suppress $\theta$ in the notation. Figure~\ref{fig:matching} shows the data for each
+choice of direction. The solid arrows follow increasing $u$ and the
+dashed arrows decreasing $u$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, >=Stealth,
+  forward/.style={line width=1.05pt,draw=teal!82!blue,->},
+  backward/.style={line width=1.05pt,draw=orange!78!brown,
+    dash pattern=on 3.4pt off 2pt,->},
+  map/.style={midway,above,font=\small,text=black},
+  datum/.style={inner xsep=4pt,inner ysep=1pt}]
+  \node at (2.55,0) {$u=-1$};
+  \node at (6.3,0) {$u=0$};
+  \node at (10.05,0) {$u=c$};
+  \node[anchor=west] at (0,-0.94) {Outward};
+  \node[datum] (OL) at (2.55,-0.94) {$Y_L(h)$};
+  \node[datum] (OM) at (6.3,-0.94) {$h$};
+  \node[datum] (OR) at (10.05,-0.94) {$Y_R(h)$};
+  \draw[backward] (OM) -- node[map] {$Y_L$} (OL);
+  \draw[forward] (OM) -- node[map] {$Y_R$} (OR);
+  \node[anchor=west] at (0,-2.01) {Inward};
+  \node[datum] (IL) at (2.55,-2.01) {$h$};
+  \node[datum] (IM) at (6.3,-2.01) {$Y_L(h)=Y_R(k)$};
+  \node[datum] (IR) at (10.05,-2.01) {$k$};
+  \draw[forward] (IL) -- node[map] {$Y_L$} (IM);
+  \draw[backward] (IR) -- node[map] {$Y_R$} (IM);
+\end{tikzpicture}
+\caption{Reciprocal amplitudes for the two matching conditions.}
+\label{fig:matching}
+\end{figure}
+
+In each application the arcs stay positive, the maps are smooth
+on $(0,\infty)$, $Y_j'>0$ and $Y_j(+\infty)=+\infty$ for $j=L,R$.
+Write $Y_j(0)$ for the right limit. Two positive arcs agreeing at
+$u=0$ join to a solution by uniqueness. In either direction we
+detect closure by the difference $D(h)=Y_R(h)-Y_L(h)$.
+
+\noindent\textbf{Outward integration.}
+Starting at $u=0$ with $v=h$ gives
+\begin{equation}\label{eq:outmatch}
+ \Pi\big(\theta/Y_L(h)\big)=\theta/Y_R(h),\qquad h>0 .
+\end{equation}
+Every solution of sign $\theta$ on the full interval arises this
+way by restriction to $u=0$. The initial values range over $0<\theta r<1/Y_L(0)$, with
+$1/0=+\infty$ here. The displacement in \eqref{eq:outmatch} is
+$-\theta D(h)/(Y_L(h)Y_R(h))$. The change $h\mapsto r$ has derivative
+of sign $-\theta$, so the order of each zero is preserved.
+
+\noindent\textbf{Inward integration.}
+If $Y_L(0)\ge Y_R(0)$, every $h>0$ gives a unique $k>0$ with
+$Y_R(k)=Y_L(h)$. We obtain
+\begin{equation}\label{eq:inmatch}
+ D(h)=Y_R(h)-Y_R(k),\qquad
+ \Pi(\theta/h)-\theta/h=\theta/k-\theta/h=\theta\frac{h-k}{hk}.
+\end{equation}
+Since $Y_R'>0$, the quotient $D(h)/(h-k)$ extends smoothly and
+positively across each contact $h=k$. The displacement and $D$ thus have the same order. On the positive
+branch their leading signs in $r$ and $h$ differ by the factor
+$(-1)^j$ at a zero of order $j$.
+\section{A polynomial with prescribed closed initial values}\label{sec:prescribe}
+We prove Theorem~\ref{thm:finite} by starting with a center and
+prescribing the zeros of its first variation. On $[-1,1]$ the
+equation $x'=u x^2$ has the solutions
+\begin{equation}\label{eq:base}
+ x(u,r)=\frac r{1+rs(u)},\qquad s(u)=\frac{1-u^2}{2},\qquad r>-2.
+\end{equation}
+We may assume all the $r_i$ lie in $(-2,\infty)$. Indeed, we can
+first realize $\gamma r_i$ for small $\gamma>0$ and then divide $x$
+by $\gamma$. This multiplies $A,B$ by $\gamma^2,\gamma$,
+respectively, and preserves all orders.
+
+\subsection{Interpolation with a positive remainder}
+Let $\mu$ be the image of Lebesgue measure on $[-1,1]$ under
+$u\mapsto s(u)$. Its support is $[0,1/2]$. Integrating
+\eqref{eq:base} against an even polynomial leads to the function
+\begin{equation}\label{eq:cauchy}
+ F(r)=2\beta+c\int_0^{1/2}\frac{r\,p(s)}{1+rs}\dd\mu(s),
+ \qquad c>0,\quad r>-2 .
+\end{equation}
+We need both a nonsingular interpolation system and a formula that
+excludes excess multiplicity. A node occurring $j$ times requires
+vanishing through derivative order $j-1$.
+
+\begin{lemma}\label{lem:interpolate}
+Given $N\ge1$ nodes $\xi_1,\ldots,\xi_N$ in $(-2,\infty)$,
+possibly repeated, there is a unique monic polynomial $p$ of degree
+$N-1$ and a unique $\beta\in\R$ for which $F$ vanishes at the
+nodes. The derivative of the jet conditions in $\beta$ and the
+lower coefficients of $p$ is invertible. The roots of $p$ are
+simple and in $(0,1/2)$. With $D(s)=\prod_{i=1}^N(1+\xi_i s)$,
+\begin{equation}\label{eq:product}
+ F(r)= c(-1)^{N-1}\prod_{i=1}^N(r-\xi_i)
+ \frac{\displaystyle\int_0^{1/2}
+       \frac{p(s)^2}{(1+rs)D(s)}\dd\mu(s)}
+      {\displaystyle\prod_{p(v)=0}(1+rv)} .
+\end{equation}
+In particular the prescribed zeros exhaust the zeros of $F$ with
+multiplicity.
+\end{lemma}
+
+\begin{proof}
+The divided difference of order $j\ge1$ of $r/(1+rs)$ on the first
+$j+1$ nodes is $(-s)^{j-1}/\prod_{i=1}^{j+1}(1+\xi_i s)$, by
+subtraction and continuity at coincident nodes. By Newton
+interpolation the jet conditions are equivalent to vanishing of
+the initial divided differences of $F$ of orders $0,\ldots,N-1$.
+Over the common denominator $D(s)$ the numerators for positive orders
+are
+\[
+ (-s)^{j-1}\prod_{i=j+2}^N(1+\xi_i s),\qquad 1\le j<N .
+\]
+Their distinct orders at zero give a basis in degree at most $N-2$.
+Thus $p$ is the monic orthogonal polynomial for $\dd\mu/D$ in
+degree $N-1$. The Gram matrix is positive definite and the value
+at $\xi_1$ determines $\beta$. This proves invertibility also for
+$N=1$, when $p=1$. If $p$ had fewer than $N-1$ sign changes in
+$(0,1/2)$, multiplying by the product of its interior sign-changing
+linear factors would contradict orthogonality.
+
+Appending $r$ to the nodes and taking the divided difference of
+order $N$ gives, off the nodes,
+\[
+ \frac{F(r)}{\prod_i(r-\xi_i)}
+ =c(-1)^{N-1}\int_0^{1/2}
+      \frac{s^{N-1}p(s)}{(1+rs)D(s)}\dd\mu(s).
+\]
+For $r\ne0$ the polynomial
+$s^{N-1}\prod_{p(v)=0}(1+rv)-p(s)$ vanishes at $s=-1/r$.
+Its quotient by $1+rs$ has degree at most $N-2$ or is zero.
+Integrating that quotient against $p\,\dd\mu/D$ gives zero, which
+yields \eqref{eq:product} by continuity also at $r=0$.
+The integral and all factors in the denominator are positive.
+\end{proof}
+
+\subsection{From the first variation to the return}\label{sec:variation}
+For $N\ge1$ use $m_i$ copies of each $r_i$ and $m_0-2$ copies of zero
+in Lemma~\ref{lem:interpolate}. The resulting $p$ is independent of
+$c$. We fix $c$ small and vary $\beta$ and the lower coefficients
+of $p$ in the family
+\begin{equation}\label{eq:finite}
+ A=\eps f,\qquad B=u+\eps\beta,\qquad
+ f(u)=u^3+u+c\,p(s(u)).
+\end{equation}
+For the solution $x_\eps=x_{\eps,\beta,p}$ with $x_\eps(-1,r)=r$,
+\eqref{eq:reduced} gives
+\begin{equation}\label{eq:actual}
+ \Pi_\eps(r)-r=\eps r\Pi_\eps(r)F_\eps(r),\qquad
+ F_\eps(r)=2\beta+\int_{-1}^1 f(u)x_\eps(u,r)\dd u.
+\end{equation}
+At $\eps=0$ the odd terms cancel by \eqref{eq:base}, so $F_0=F$
+in \eqref{eq:cauchy}. The first variation $r^2 F(r)$ agrees with
+\cite[Lemma~3.2]{HTZ2} for $P_1=\beta$, $Q_1=f$.
+
+For $p$ from Lemma~\ref{lem:interpolate} the even parts of
+$(1,u,u^2,f)$ are $(1,0,u^2,c\,p(s(u)))$. Since $s'(u)=-u$,
+the last has $N-1$ simple zeros on $(0,1)$. For $N\ge4$ this exceeds
+the bound of two in \cite[(H$_2$)]{HTZ2} for the three retained functions.
+For these $N$, subtracting the means of $u^2$ and $f$ as in
+\cite[(5)]{HTZ2} preserves each initial span of the triple, since
+the first function is $1$.
+
+By the proof of Proposition~\ref{prop:return}, $F_\eps$ is jointly
+analytic in $r,\eps,\beta,p$ near the unperturbed data on compact
+subintervals of $(-2,\infty)$. The implicit function theorem and
+Lemma~\ref{lem:interpolate} give analytic choices $p_\eps,\beta_\eps$
+through $p,\beta$ preserving all prescribed jets. Since $p_\eps\to p$,
+the $N-1$ simple roots persist in $(0,1/2)$, so the same violation
+holds for $N\ge4$. Denote the corresponding generator by $f_\eps$
+and its limit by $f_*=u^3+u+c\,p(s(u))$.
+
+At each node $\xi$ of multiplicity $j$,
+$F_\eps(r)/(r-\xi)^j$ is analytic in $(\eps,r)$ and nonzero at
+$(0,\xi)$ by \eqref{eq:product}. Away from these neighborhoods,
+uniform convergence excludes other zeros on compact subintervals.
+We must still exclude closed initial values $r$ leaving every such
+compact interval as $\eps\downarrow0$, possibly with $r\le-2$.
+
+\subsection{Exclusion at the two ends}
+The roots of $p$ lie strictly between $0$ and $1/2$. Consequently,
+for small $c>0$,
+\begin{equation}\label{eq:asym}
+ \begin{gathered}
+ f_*(-1)<0<f_*(1),\qquad f_*(0)=c\,p(1/2)\ne0,\\
+ f_*(-1)+f_*(1)=2c\,p(0)\ne0 .
+ \end{gathered}
+\end{equation}
+The endpoint sum controls large positive amplitudes. For negative
+solutions it is the value at the interior time $u=0$ that matters.
+
+\begin{lemma}\label{lem:boundary}
+If $f_\eps\to f_*$ in $C^1$, \eqref{eq:asym} holds and $\beta_\eps$
+stays bounded, then a single compact subinterval of $(-2,\infty)$
+contains all closed initial values of \eqref{eq:finite} with
+$f=f_\eps$, $\beta=\beta_\eps$ for all sufficiently small $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+Otherwise we can take $\eps\downarrow0$ and closed initial values
+leaving every compact subinterval of $(-2,\infty)$. Passing to a
+subsequence we treat the two possible signs separately.
+
+\noindent\textbf{Case 1. Positive solutions.}
+Here $r\to+\infty$. The reciprocal $y=1/x$ has common endpoint
+value $h=1/r\to0$. By integrating its equation we obtain
+\begin{equation}\label{eq:positive}
+ y'=-u-\eps\beta_\eps-\eps f_\eps/y,\qquad
+ \int_{-1}^1 f_\eps(u)/y(u)\dd u=-2\beta_\eps .
+\end{equation}
+Inward from either endpoint, $z(t)=y(-1+t)$ or $z(t)=y(1-t)$
+satisfies on a fixed small $[0,d]$
+\[
+ z'=1-t+O(\eps)+\eps a_\eps(t)/z,\quad z(0)=h,\quad
+ 0<c_1\le a_\eps(t)\le c_2 .
+\]
+Indeed $a_\eps(t)$ equals $-f_\eps(-1+t)$ or $f_\eps(1-t)$,
+respectively. Thus $z\ge h+t/2$ and $z^2\ge2c_1\eps t$.
+Integration using the latter bound yields
+\[
+ z(t)=h+t-t^2/2+O(\eps t+\sqrt{\eps t}),\qquad
+ \int_0^d\frac{\dd t}{z(t)}=\log\frac1{h+\eps}+O(1).
+\]
+For the integral, the part up to $\eps$ is bounded by the square
+root estimate. On $[\eps,d]$ the error in replacing $1/z$ by
+$1/(h+t)$ is $O(1+\eps/t+\sqrt\eps\,t^{-3/2})$, with bounded
+integral. Freezing $f_\eps$ at the respective endpoint costs $O(1)$
+since $t/z\le2$. In the interior $[-1+d,1-d]$ we have $y\to s$
+uniformly by continuous dependence from $-1+d$. Thus the integral
+in \eqref{eq:positive} is
+\[
+ (f_\eps(-1)+f_\eps(1))\log\frac1{h+\eps}+O(1),
+\]
+which is unbounded by \eqref{eq:asym}.
+
+\noindent\textbf{Case 2. Negative solutions.}
+Now $v=-1/x>0$ satisfies
+\begin{equation}\label{eq:negative}
+ v'=u+\eps\beta_\eps-\eps f_\eps/v,\qquad
+ \int_{-1}^1 f_\eps(u)/v(u)\dd u=2\beta_\eps .
+\end{equation}
+We may assume $v(-1)=v(1)\to h\in[0,1/2]$, including the possibility
+that $r$ stays below $-2$. Since $|(v^2)'|\le C(1+v^2)$, the
+squares are bounded and equicontinuous. A subsequence of $v$
+converges uniformly to $v_0\ge0$ with $v_0'=u$ wherever $v_0>0$.
+On $(-1,0)$ each positive component extends to $-1$ by monotonicity.
+On $(0,1)$ it extends to $1$. Hence $v_0=\max(h-s,0)$.
+
+If $h<1/2$, take a closed interval of positive length near zero with
+$v_0=0$ and $u f_*(0)<0$. For small $\eps$ we have $u f_\eps(u)<0$
+there. Since $|u|$ is bounded away from zero, \eqref{eq:negative}
+gives $u v'\ge u^2/2$, contrary to uniform convergence to zero.
+If $h=1/2$ then $v_0=u^2/2$. Near zero the integrand in
+\eqref{eq:negative} has constant sign and its absolute integral
+tends to infinity by Fatou's lemma. The remaining integral is bounded,
+again a contradiction.
+\end{proof}
+
+\subsection{The geometry of the coefficient span}
+We finish by choosing the small parameters in the order needed for
+the ECT condition and the zeros of $W$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For $N\ge1$ first fix $c>0$ small, then take $\eps>0$ sufficiently
+small depending on $c$. Enlarge the compact interval of
+Lemma~\ref{lem:boundary} within $(-2,\infty)$ to include all nodes
+and zero in its interior. The return exists throughout this
+interval for small $\eps$. By Section~\ref{sec:variation}, analytic
+division gives the prescribed orders at the nodes and uniform
+convergence excludes further zeros of $F_\eps$ outside their
+neighborhoods. In \eqref{eq:actual} the factor $r\Pi_\eps(r)$ adds
+exactly two at zero, including when $m_0=2$. By
+Lemma~\ref{lem:boundary} the list is complete.
+
+We have $f_\eps'>0$ and $f_\eps'''>0$ by comparison with $u^3+u$.
+By repeated applications of Rolle's theorem with multiplicities,
+$(1,u,u^2,f_\eps)$ satisfies Definition~\ref{def:et} for every
+initial segment. Both $A$ and $B$ have simple interior zeros,
+distinct because $f_*(0)\ne0$. Every nonzero combination of $u^3+u$
+and $u$ takes both signs by oddness and independence. By compactness
+of the unit circle of coefficient pairs, this persists for
+$(f_\eps,B)$. In particular $f_\eps-3B/2$ has three simple interior
+zeros by comparison with $u^3-u/2$.
+
+To count zeros of $W$ we study $Bf_\eps'-f_\eps=-W/\eps$.
+As $\eps\to0$ this tends to $J_c(u)=2u^3+c(uP'-P)$ with
+$P(u)=p(s(u))$. All zeros of $J_c$ on $[-1,1]$ have
+$|u|=O(c^{1/3})$, and $J_c(c^{1/3}w)/c$ tends to $2w^3-p(1/2)$
+in $C^1$ on bounded sets as $c\downarrow0$. This has a unique simple
+real zero. Hence exactly one simple interior zero persists for
+small $c$ and then for small $\eps$.
+
+For $N=0$ take $A=u$, $B=2+u$ and $f=u^3$. A nonzero closed
+solution would give $\int_{-1}^1 B/x\dd u=-\int_{-1}^1 A\dd u=0$
+by integration of $(x^{-2})'$, impossible since $B>0$. Also
+$G(0)\ne0$. In both cases we undo the amplitude scaling and set
+$u=2t/T-1$. For any fixed integer $q\ge0$, the fourth generator
+$\widetilde f(t)$ can be taken arbitrarily close in $C^q[0,T]$
+to $P_3=u^3+u$ for $N\ge1$ or to $P_3=u^3$ for $N=0$. Since $P_3-(2/T)^3t^3$
+is at most quadratic in $t$, we can replace $\widetilde f$ in the same span by
+\[
+ f(t)=t^3+(T/2)^3(\widetilde f(t)-P_3),\qquad
+ \|f-t^3\|_{C^q[0,T]}<\eta
+\]
+for any given $\eta>0$. Its degree is at most $\max(3,2N-2)$.
+\end{proof}
+
+The approximation by $t^3$ allows us to enlarge the coefficient
+space without changing the equation.
+
+\begin{corollary}\label{cor:dimension}
+Fix $T>0$ and an integer $d\ge4$. For each finite prescription in
+Theorem~\ref{thm:finite} there is a $d$-dimensional polynomial space
+with an ECT basis on $[0,T]$ starting with $1$ and coefficients $A,B$
+in the space realizing exactly those fixed points and orders.
+Consequently no bound depending only on $d$ holds for the number
+of nonzero limit cycles as the space varies, even for simple cycles.
+\end{corollary}
+
+\begin{proof}
+Dimension four follows from Theorem~\ref{thm:finite}. For $d=n+1>4$
+choose $f$ as above with $q=n$ and append $t^4,\ldots,t^n$.
+The Wronskian of $1,t,\ldots,t^j$ is $\prod_{i=0}^j i!$.
+By compactness all initial Wronskians remain positive on $[0,T]$
+for sufficiently small $\eta$. For any initial segment
+$g_0,\ldots,g_j$ with $j\ge1$ we have
+\[
+ \frac{\operatorname{Wr}(g_0,\ldots,g_j)}{g_0^{j+1}}
+ =\operatorname{Wr}\big((g_1/g_0)',\ldots,(g_j/g_0)'\big).
+\]
+Thus dividing by the positive first function and differentiating
+preserves positivity of the initial Wronskians of the shorter list.
+If a nonzero linear combination has $j+1$ zeros with multiplicity,
+its quotient by $g_0$ has as many. By Rolle's theorem the derivative
+has at least $j$ zeros, counting endpoint multiplicities. It cannot
+vanish identically since the quotient has a zero. Iteration would
+give a nontrivial multiple of a positive function with a zero.
+This proves the ECT bound. Taking $m_0=2$ and arbitrarily many
+distinct nonzero points of order one proves the last assertion.
+\end{proof}
+\section{Cycles approaching both ends of a bounded return domain}
+\label{sec:infinite}
+For Theorem~\ref{thm:infinite} we construct a single smooth
+generator by successive changes on disjoint intervals approaching
+$u=0$. We integrate outwards from $u=0$. Each change creates a contact
+on each side of the zero solution. To make the successive changes
+small in increasingly many derivatives, we also raise the order of
+agreement of the two maps at escape.
+
+\subsection{The outward maps}
+Let $a=\sqrt2$, $b=\sqrt2-1$ and $s=u^2$. On
+$-1\le u\le\sqrt{1+\kappa}$, for a small $\kappa\ge0$, set
+\begin{equation}\label{eq:smooth}
+ B=-2bu,\qquad A=-2u(as+g_j(s)),\qquad
+ j=L\ (u<0),\quad j=R\ (u>0).
+\end{equation}
+We choose $g_L,g_R$ smooth, flat at $s=0$, supported in $[0,1)$
+and small in $C^3$. Thus the two formulas for $A$ join smoothly
+at zero with the jet of $-2au^3$. Since $A'''$ stays negative,
+$(1,u,u^2,A)$ is ECT. We may assume $as/2\le as+g_j(s)\le3as/2$.
+
+For sign $\theta$ let $(\alpha_\theta,\beta_\theta)$ equal
+$(\sqrt2,1)$ for $+$ and $(1,\sqrt2)$ for $-$. We omit $\theta$
+when working on one branch. Since $\alpha-\beta=\theta b$ and
+$\alpha\beta=a$, the equation for $v=1/|x|$ in outward time is
+\begin{equation}\label{eq:out}
+ \frac{\dd v}{\dd s}=\alpha-\beta+\frac{as+g_j(s)}v,\quad
+ v(0)=h>0,\qquad Y_{j,\theta}(h)=v(S_j)
+\end{equation}
+with $S_L=1$, $S_R=1+\kappa$. At $v=s/2$ the right side exceeds
+$1/2$, so
+\[
+ v\ge s/2,\qquad h-bs\le v\le h+(b+3a)s.
+\]
+Hence both maps exist for every $h>0$, have finite positive limits
+at zero and are unbounded at infinity. Their derivatives are
+$\exp(-\int_0^{S_j}(as+g_j)/v^2\dd s)>0$. The two arcs in $u$
+have derivative zero at the join. By \eqref{eq:outmatch},
+\begin{equation}\label{eq:bounded}
+ \cD=\big(-1/Y_{L,-}(0),\,1/Y_{L,+}(0)\big).
+\end{equation}
+At either end $h\downarrow0$, so it is the amplitude at $u=0$
+that tends to infinity.
+
+\subsection{A regular coordinate at escape}
+For $g_j=0$ we can integrate \eqref{eq:out} explicitly. The resulting
+first integral also gives a coordinate in which to interpolate the
+perturbed maps. Put
+\[
+ q=\beta/\alpha,\quad \lambda=1+q,\quad C=\alpha+\beta,\qquad
+ Z=\chi_s(v)=(v-\alpha s)(v+\beta s)^q .
+\]
+Since $\partial_v\chi_s=\lambda v(v+\beta s)^{q-1}$, we obtain
+\begin{equation}\label{eq:Z}
+ \begin{aligned}
+ \frac{\dd Z}{\dd s}&=g_j(s)X_s(Z),&
+ X_s(Z)&=s^{\lambda-2}F(Z/s^\lambda),\\
+ F(\zeta)&=\lambda R^{q-1},&
+ (R-C)R^q&=\zeta,\qquad R>\beta .
+ \end{aligned}
+\end{equation}
+Here $R=(v+\beta s)/s$ for $s>0$. The derivative of $(R-C)R^q$
+is $\lambda R^{q-1}(R-\beta)>0$. This branch is analytic for
+$\zeta\ge0$ and across zero. With $g_j=0$ we have $Z=h^\lambda$,
+and $Z=0$ corresponds to $v=\alpha s$.
+
+At a finite stage the supports stay away from zero. Write
+$E_{j,\theta}(Z)$ for the final $v$ obtained from the initial
+coordinate $Z$, by \eqref{eq:Z} followed by $\chi_{S_j}^{-1}$.
+The maps are analytic near $Z=0$ with positive derivatives. Indeed,
+we may start at $v=\alpha s$ at a positive time before the first
+support and use $v\ge s/2$ thereafter. The solution stays positive
+also for nearby negative $Z$. Our inductive condition on the two
+relative maps is
+\begin{equation}\label{eq:outer}
+ \Delta_\theta=E_{L,\theta}^{-1}\circ E_{R,\theta},\qquad
+ \Delta_\theta(Z)=Z+O(Z^m),\qquad m\ge2.
+\end{equation}
+When $\kappa=0$ and both supports are empty we have $\Delta_\theta=\id$.
+For $M=2$ we choose $\kappa>0$ at the first insertion
+(Section~\ref{sec:insertion}).
+
+Choose $[\rho,2\rho]$ strictly before the old supports in outward
+time. We add to each $g_j$ a function given there by
+\begin{equation}\label{eq:dilate}
+ s=\rho t,\qquad g_j(s)=\rho p_j(t),\qquad Z=\rho^\lambda z,
+ \qquad p_j\in C^\infty_c(1,2).
+\end{equation}
+Let $T_\theta(p)$ be the transition from $1$ to $2$ for
+$\dd z/\dd t=p(t)X_t(z)$, as follows from \eqref{eq:Z}. For small
+$p$ it is analytic near $[0,1]$ and close to the identity. The new
+relative map in these units is
+\begin{equation}\label{eq:insert}
+ U_\theta^*=T_\theta(p_L)^{-1}\circ \Delta_\theta^\rho\circ T_\theta(p_R),
+ \qquad
+ \Delta_\theta^\rho(z)=\rho^{-\lambda_\theta}
+ \Delta_\theta(\rho^{\lambda_\theta}z).
+\end{equation}
+Indeed the new final map in $z$ on side $j$ is
+$z\mapsto E_{j,\theta}(\rho^{\lambda_\theta}T_\theta(p_j)(z))$.
+Taking the inverse left map after the right one gives \eqref{eq:insert}. We want $U_\theta^*-\id$ to vanish through degree
+$m$ at $0$ and to have a zero of prescribed order at $1$. The latter
+corresponds to $h=\rho$ for both signs.
+
+The coefficients of $X_t$ at zero will distinguish the two signs.
+For $F_n=[\zeta^n]F$ we have $F_0=\lambda C^{q-1}$ and
+\begin{equation}\label{eq:Fcoeff}
+ F_n=\frac{\lambda(q-1)}n[z^{n-1}](C+z)^{q-2-qn}\ne0
+ \qquad(n\ge1).
+\end{equation}
+Indeed $r=R-C$ solves $r=\zeta(C+r)^{-q}$. We use the form of
+Lagrange inversion
+\begin{equation}\label{eq:lagrange}
+ [\zeta^n]G(r(\zeta))
+ =\frac1n[z^{n-1}]G'(z)\varphi(z)^n,\qquad r=\zeta\varphi(r).
+\end{equation}
+For analytic germs with $r(0)=0$, $\varphi(0)\ne0$ and $n\ge1$,
+this follows by taking the residue of
+$\zeta^{-n}\dd G(r(\zeta))$ at zero in the two coordinates.
+Taking $G(z)=\lambda(C+z)^{q-1}$ gives \eqref{eq:Fcoeff}, whose
+exponent is negative and whose prefactor is nonzero.
+
+\subsection{A common coordinate near the zero solution}
+Earlier contacts have fixed $h>0$, so at entry to the new interval
+$z=(h/\rho)^{\lambda_\theta}\to\infty$ as $\rho\downarrow0$. For $Z>0$ put
+$\omega=\theta Z^{-1/\lambda_\theta}$ and
+$w=\theta z^{-1/\lambda_\theta}=\rho\omega$.
+At $t=1$ we have $Z=h^{\lambda_\theta}$ and $\omega=\theta/h$.
+For either sign the interpolation points are
+\[
+ \begin{array}{cccc}
+ \text{escape} & \text{new contact} & \text{earlier contact} & \text{zero solution}\\
+ h\downarrow0 & h=\rho & h=h_j>0\text{ fixed} & h\to\infty\\
+ z=0 & z=1 & w=\theta\rho/h_j & w=0 .
+ \end{array}
+\]
+To express both transitions by one analytic germ at $w=0$,
+we use $q=q_+=1/\sqrt2$ and $\lambda=1+q$ on both branches.
+The signed reciprocal $V=\theta v/\rho$ satisfies
+$V'=b+(at+p(t))/V$. Setting $(V+t)w=H(tw)$ gives
+\begin{equation}\label{eq:large}
+ (H(\tau)-C\tau)H(\tau)^q=1,\qquad H(0)=1,\qquad
+ w'=-p(t)w^3 H(tw)^{q-1}.
+\end{equation}
+For $w>0$ the first relation follows from
+$(V-\sqrt2\,t)(V+t)^q=w^{-\lambda}$. For $w<0$ the expression
+for $z$ is $(-V-t)(-V+\sqrt2\,t)^{1/q}$. Raising it to power $q$
+gives $(-V+\sqrt2\,t)(-V-t)^q=|w|^{-\lambda}$, the same relation
+for $H$. In both cases implicit differentiation gives
+$V\partial_w V=-H(tw)^{1-q}/w^3$. As $w$ is constant when $p=0$,
+the term $p/V$ gives the last equation in \eqref{eq:large}.
+
+Every $c_n=[\tau^n]H^{q-1}$ is nonzero. We have $c_0=1$.
+Writing $Y=C\tau/H=C\tau(1-Y)^{1/\lambda}$, we apply
+\eqref{eq:lagrange} to $(1-Y)^{(1-q)/\lambda}$ to obtain
+\[
+ c_n=\frac{(q-1)C^n}{\lambda n}
+ [Y^{n-1}](1-Y)^{(n-2q)/(1+q)}\qquad(n\ge1).
+\]
+The exponent is irrational since $q$ is irrational and $n\ne-2$.
+
+Denote the transition of \eqref{eq:large} by $\widehat T(p)$.
+To impose conditions that remain independent as old nodes coalesce,
+let $\gamma_1,\ldots,\gamma_d$ be a fixed real list with repetitions,
+possibly empty. Let $\mathcal L_\rho(p)$ consist of the initial
+divided differences of orders $0,\ldots,d-1$ on the nodes
+$\rho\gamma_a$ of the analytic function
+\begin{equation}\label{eq:old}
+ Q_p(w)=\frac{\widehat T(p)(w)-w}{w^3}.
+\end{equation}
+In any fixed finite-dimensional space of functions $p$, these
+differences are analytic in $p,\rho$ near $(0,0)$. Indeed the
+order-$j$ difference is
+\begin{equation*}\tag{\theequation a}\label{eq:contour}
+ \frac1{2\pi\mathrm i}\oint
+ \frac{Q_p(w)\dd w}{\prod_{a=1}^{j+1}(w-\rho\gamma_a)}
+\end{equation*}
+on a small positively oriented circle. At $\rho=0$ we obtain the
+first $d$ Taylor coefficients.
+
+\subsection{Independent variations of the two transitions}
+We first set $\Delta_\theta^\rho=\id$ in \eqref{eq:insert}. The two
+degree-one conditions at escape have proportional differentials
+at $p_L=p_R=0$. We recover the missing direction by taking a small
+common perturbation before varying the right transition alone.
+
+\begin{lemma}\label{lem:control}
+Fix the list $(\gamma_a)_{a=1}^d$ and integers $m\ge2$, $k_\pm\ge1$.
+One can choose an analytic family $p_L(\sigma,\rho)$ near $(0,0)$
+in a finite-dimensional subspace of $C^\infty_c(1,2)$ and a
+finite-dimensional subspace $\mathcal W\subset C^\infty_c(1,2)$
+with the following properties. We have $p_L(0,\rho)=0$ and
+$\mathcal L_\rho(p_L)=0$.
+For $p_R=p_L+e$, $e\in\mathcal W$, put
+\[
+ U_\theta=T_\theta(p_L)^{-1}\circ T_\theta(p_R).
+\]
+Consider the Taylor coefficients of $U_\theta-\id$ at $0$ through
+degree $m$ and at $1$ through degree $k_\theta$ for both signs,
+including constant terms, together with $\mathcal L_\rho(p_R)$.
+For sufficiently small $\sigma,\rho>0$ their differential in $e$
+at zero is an isomorphism with inverse norm $O(1/\sigma)$.
+\end{lemma}
+
+\begin{proof}
+We first identify the two proportional rows. We then choose a common
+perturbation preserving the divided differences and differentiate
+the rows along it.
+
+\noindent\textbf{Step 1. Rank at the unperturbed maps.}
+We differentiate in $e$ at $(\sigma,\rho,e)=(0,0,0)$.
+The variation of $T_\theta$ in direction $e$ is
+$\int_1^2 e(t)X_t(z)\dd t$. Thus the rows at $z=0$ are given by
+\begin{equation}\label{eq:row}
+ F_{\theta,n}t^{\lambda_\theta(1-n)-2},\qquad 0\le n\le m .
+\end{equation}
+Since $\lambda_-/\lambda_+=\sqrt2$, only the exponent $-2$ in
+\eqref{eq:row} occurs twice, at $n=1$. None is a nonnegative integer. The rows of
+the differential of $\mathcal L_0$ at $p_R=0$ are $-c_nt^n$,
+$0\le n<d$, by \eqref{eq:large}.
+
+To check independence of the rows at $z=1$ modulo these powers,
+extend a putative relation from $(1,2)$ to all $t>0$ by analyticity.
+For large $t$ expand $X_t$ by \eqref{eq:Z}. If $a_{\theta,j}$
+multiply the rows of order $j$ at $1$, then for each $n>m$ the
+coefficient of $t^{\lambda_\theta(1-n)-2}$ in the relation is
+\[
+ F_{\theta,n}\sum_{j=0}^{k_\theta}a_{\theta,j}\binom nj .
+\]
+These powers are distinct. The expansions converge and their
+exponents tend to $-\infty$, so we may compare largest remaining
+exponents successively. By \eqref{eq:Fcoeff} the polynomial in $n$
+for each sign vanishes identically, whence all $a_{\theta,j}=0$.
+After dropping one row with exponent $-2$, the family is independent.
+
+\noindent\textbf{Step 2. A common perturbation.}
+By independence of the indicated powers on $(1,2)$ we can choose
+$\phi\in C^\infty_c(1,2)$ with
+\begin{equation}\label{eq:profile}
+ \int_1^2 t^n\phi(t)\dd t=0\quad(0\le n<d),\qquad
+ \int_1^2 t^{\lambda_+-2}\phi(t)\dd t=1 .
+\end{equation}
+We add to $\sigma\phi$ a linear combination of $d$ test functions
+on which the differential of $\mathcal L_0$ at $p_L=0$ is invertible.
+By the implicit function theorem the equation $\mathcal L_\rho(p_L)=0$
+determines the coefficients analytically near $(0,0)$. They vanish
+at $\sigma=0$ and have zero $\sigma$ derivative at $(0,0)$ by
+\eqref{eq:profile}. Thus $\partial_\sigma p_L(0,0)=\phi$.
+
+\noindent\textbf{Step 3. Separation of the two degree-one rows.}
+On one branch write $P_t$ for the transition from $1$ to $t$ at
+the common function $p_L$. The variation of $U_\theta$ has kernel
+$X_t(P_t(z))/P_t'(z)$, since the derivative from $t$ to $2$ cancels
+against the derivative of the inverse transition. At $(\sigma,\rho)
+=(0,0)$ we have
+$\partial_\sigma P_t(z)=\int_1^t\phi(\tau)X_\tau(z)\dd\tau$.
+Differentiating the kernel in $\sigma$ there and then in $z$ at
+zero gives
+\begin{equation}\label{eq:bracket}
+ \int_1^t\phi(\tau)
+ \big(X_\tau(0)X_t''(0)-X_\tau''(0)X_t(0)\big)\dd\tau .
+\end{equation}
+Divide each degree-one row at $0$ by $F_{\theta,1}$ and subtract
+the minus row from the plus row. The difference is zero at
+$\sigma=0$ for every small $\rho$. Its $\sigma$ derivative at
+$(0,0)$ vanishes before the support of $\phi$. After that support
+it is a combination of the four distinct powers
+$t^{-\lambda_\theta-2}$ and $t^{\lambda_\theta-2}$ by
+\eqref{eq:bracket}. In particular the coefficient of
+$t^{-\lambda_+-2}$ is $2F_{+,0}F_{+,2}/F_{+,1}\ne0$ by
+\eqref{eq:profile}. This derivative cannot be a combination of
+the other rows, which are analytic throughout $(1,2)$.
+
+The resulting limiting functions give independent functionals on
+$C^\infty_c(1,2)$ by the fundamental lemma of the calculus of
+variations. Let $\mathcal W$ be spanned by preimages of the coordinate
+vectors. Dividing the difference row by $\sigma$ gives a matrix on
+$\mathcal W$ converging jointly as $(\sigma,\rho)\to(0,0)$ to the
+invertible limiting matrix, since that row vanished along $\sigma=0$.
+Undoing the row operations gives the asserted inverse bound.
+\end{proof}
+
+\subsection{Preserving earlier contacts at each insertion}\label{sec:insertion}
+We now restore the outer maps in \eqref{eq:insert}. At stage $n$
+let $h_j>0$, $1\le j<n$, be the distinct reciprocal amplitudes
+already chosen at $u=0$. Take as the list for $\mathcal L_\rho$
+first $M-2$ zeros and then
+\begin{equation}\label{eq:oldlist}
+ \theta/h_j\quad\text{repeated }k_{\theta,j}+1\text{ times},
+ \qquad 1\le j<n,\quad\theta=\pm1.
+\end{equation}
+Vanishing of all the differences on a half preserves the identity
+jet of its new transition through degree $M$ at $w=0$ and through
+degree $k_{\theta,j}$ at $w=\theta\rho/h_j$, by \eqref{eq:old}.
+
+For this stage write $k_\theta=k_{\theta,n}$ and set
+\[
+ N=3+\max(m,k_+,k_-),\qquad
+ \lambda_*=\min_\theta\lambda_\theta,\qquad
+ \delta=\rho^{\lambda_*(m-1)} .
+\]
+Whenever \eqref{eq:outer} holds, \eqref{eq:insert} gives
+$\Delta_\theta^\rho-\id=O(\delta)$ in $C^N(I)$ on a fixed compact
+neighborhood $I$ of $[0,1]$. Initially the supports are empty and
+$\Delta_\theta=\chi_1\circ\chi_{1+\kappa}^{-1}$. At this first
+stage take $K=1$ in Lemma~\ref{lem:insert} below. For $M\ge3$ we
+take $\kappa=0$ and the relative maps are the identity.
+For $M=2$ we need $\kappa>0$, so $\Delta_\theta(0)>0$.
+In this case we first choose $\rho$ sufficiently small for $K=1$.
+By continuity at this fixed $\rho$ we can then take $\kappa>0$
+so small that
+$\|\Delta_\theta^\rho-\id\|_{C^N(I)}\le\delta$ for both signs.
+We keep this $\kappa$ thereafter.
+
+\begin{lemma}\label{lem:insert}
+Fix $K>0$ and signs $\eta_\theta=\pm1$. For every sufficiently
+small $\rho>0$ for which
+$\max_\theta\|\Delta_\theta^\rho-\id\|_{C^N(I)}\le K\delta$
+there are $p_L,p_R\in C^\infty_c(1,2)$ of size
+$O_\ell(\delta^{1/3})$ in each fixed $C^\ell$ norm such that
+\begin{equation}\label{eq:target}
+ U_\theta^*(z)-z=
+ \begin{cases}
+  O(z^{m+1}) & (z\to0),\\
+  \eta_\theta\delta(z-1)^{k_\theta}
+      +O((z-1)^{k_\theta+1}) & (z\to1).
+ \end{cases}
+\end{equation}
+Both $\widehat T(p_L)$ and $\widehat T(p_R)$ agree with the
+identity through degree $k_{\theta,j}$ at $w=\theta\rho/h_j$ for
+\eqref{eq:oldlist}. For $M\ge3$ they satisfy
+\begin{equation}\label{eq:hat}
+ \widehat T(p_L)(w)=w+O(w^{M+1}),\qquad
+ \widehat T(p_R)(w)=w+\nu w^M+O(w^{M+1})
+\end{equation}
+at zero, where $\nu=\delta$ for $n=1$ and $\nu=0$ for $n>1$.
+\end{lemma}
+
+\begin{proof}
+Take $\sigma=\delta^{1/3}$ in Lemma~\ref{lem:control}. Set all
+divided differences to zero on both halves, with one exception.
+At the first stage for $M\ge3$ the final difference on the right
+is to be $\delta$. The nodes then consist entirely of zeros and
+the final difference is $[w^{M-3}]Q_{p_R}$. Thus these requirements
+give the desired jets by Hermite interpolation. The left conditions
+already hold.
+
+Replace $U_\theta$ in Lemma~\ref{lem:control} by $U_\theta^*$, keep
+$\mathcal L_\rho(p_R)$, and let $\Phi(e)$ be the resulting vector
+minus the targets. On a fixed small ball in $\mathcal W$ the change
+from $\Delta_\theta^\rho=\id$ is $O(\delta)$ through two derivatives
+in $e$. This follows by the chain rule in \eqref{eq:insert} and
+the $C^N(I)$ hypothesis, since the transitions and local inverses stay
+close to the identity on fixed neighborhoods of $0$ and $1$.
+The second derivatives are uniformly bounded. For the divided
+differences this follows from \eqref{eq:contour}.
+
+In particular $\Phi(0)=O(\delta)$ and $J=\Phi'(0)$ has
+$\|J^{-1}\|=O(1/\sigma)$ by Lemma~\ref{lem:control} and
+$\delta/\sigma\to0$. On the ball of radius $C_0\delta/\sigma$
+the derivative of $e\mapsto e-J^{-1}\Phi(e)$ has norm
+$O(C_0\delta/\sigma^2)=o(1)$. For fixed large $C_0$ the image
+of zero has norm at most half the radius. Contraction gives a
+solution of size $O(\delta/\sigma)$. Since $p_L=O(\sigma)$ and
+the functions lie in fixed finite-dimensional spaces at this
+stage, we obtain the stated bounds.
+\end{proof}
+
+\subsection{The limit at the interior time}
+Undoing the dilation in \eqref{eq:target} gives \eqref{eq:outer}
+with $m$ increased by one. Thus the available power of $\rho$ in
+the estimate for the perturbation increases at each stage. We use
+it to obtain smoothness at $u=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite}]
+We first choose the scales, then verify the prescribed contacts
+and the order at the zero solution.
+
+\noindent\textbf{Step 1. Convergence.}
+At stage $n\ge1$ take $m=9+n$ and
+$\eta_\theta=s_{\theta,n}(-\theta)^{k_{\theta,n}-1}$ in
+Lemma~\ref{lem:insert}. Set $h_n=\rho<1/4$, taking also
+$\rho<h_{n-1}/4$ if $n>1$. The increments in \eqref{eq:dilate},
+extended by zero, have $C^\ell$ norms bounded by a stage-dependent
+constant times
+\[
+ \rho^{1-\ell+\lambda_*(m-1)/3}.
+\]
+The exponent is positive for $0\le\ell\le\lfloor m/3\rfloor$.
+For any fixed small $\epsilon>0$ we can therefore choose $\rho$
+so that all these norms are at most $\epsilon 2^{-m}$.
+For each fixed $\ell$ the series converges in $C^\ell$, and the limit functions
+are flat at zero. For small $\epsilon$ we have $A'''<0$ and
+$as/2\le as+g_j(s)\le3as/2$ for $j=L,R$, as required for the ECT
+property and the return domain \eqref{eq:bounded}.
+
+\noindent\textbf{Step 2. Nonzero contacts.}
+Just after insertion at $\rho=h_n$ put
+$R_\theta(z)=\theta/Y_{L,\theta}(\rho z^{1/\lambda_\theta})$.
+By \eqref{eq:outmatch} and \eqref{eq:insert},
+\[
+ \Pi(R_\theta(z))=R_\theta(U_\theta^*(z))\qquad(z\text{ near }1).
+\]
+Writing $r_*=R_\theta(1)$ and using \eqref{eq:target} gives
+\[
+ \Pi(r)-r=\eta_\theta\delta R_\theta'(1)^{1-k_\theta}
+ (r-r_*)^{k_\theta}+O((r-r_*)^{k_\theta+1}).
+\]
+Since $\sgn R_\theta'(1)=-\theta$, the leading sign is $s_{\theta,n}$.
+
+A later interval at scale $\rho'$ precedes all earlier ones.
+In $w=\theta\rho'/h$ both new transitions agree with the identity
+through order $k_\theta$ at $h=h_n$. This change of variable is
+locally invertible. Both final maps therefore retain their jets
+in $h$ there, and so does the return at the same initial value. These
+identities pass to the limit by smooth dependence on $h$ in
+\eqref{eq:out}. Indeed, $v\ge\max(s/2,h-bs)$ is bounded away from
+zero near each fixed $h_n>0$. As $h_n\downarrow0$, strict increase
+of $Y_{L,\theta}$ gives monotone convergence of the initial values
+to the endpoints in \eqref{eq:bounded}.
+
+\noindent\textbf{Step 3. The origin.}
+For $M=2$ use $\int B\dd u=-b\kappa\ne0$ in \eqref{eq:reduced}.
+For $M\ge3$ let $\Psi_L,\Psi_R$ be the transitions in the original
+coordinate $\omega=Z^{-1/\lambda_+}$, initially $1/h$ on the positive
+branch. Fix $\rho=h_1$ and the corresponding $\delta$. At this first
+stage $w=\rho\omega$, so $\Psi_j(\omega)=\rho^{-1}\widehat T(p_j)(\rho\omega)$.
+By \eqref{eq:hat},
+\[
+ \Psi_L(\omega)=\omega+O(\omega^{M+1}),\qquad
+ \Psi_R(\omega)=\omega+\delta\rho^{M-1}\omega^M+O(\omega^{M+1}).
+\]
+Later insertions preserve both jets through degree $M$ by \eqref{eq:hat}.
+Both halves end at $s=1$, where the change to amplitude is
+$J(\omega)=\omega/(H(\omega)-\omega)=\omega+(1-\sqrt2)\omega^2+O(\omega^3)$ since
+$H'(0)=\sqrt2$ by \eqref{eq:large}. Thus \eqref{eq:outmatch} gives
+\[
+ \Pi=(J\circ\Psi_R)\circ(J\circ\Psi_L)^{-1}
+     =J\circ(\Psi_R\circ\Psi_L^{-1})\circ J^{-1}.
+\]
+Since $J'(0)=1$, at every stage
+$\Pi(r)-r=\delta\rho^{M-1}r^M+O(r^{M+1})$.
+The variational equations give continuity of the return jets at zero in the
+uniform norm of $A,B$. Thus $m(0)=M$ in the limit. We rescale time
+to $[0,T]$.
+\end{proof}
+\section{A global return with high order contact at infinity}
+\label{sec:analytic}
+In Theorem~\ref{thm:infinite} escape at an interior time limits
+the return domain. To prove Theorem~\ref{thm:halfopen} we instead
+integrate inwards from the two endpoints. We first construct a
+polynomial equation on $[-1,1]$ with a return defined on $\R$,
+no negative fixed points and high order agreement of the two inward
+maps at infinite positive amplitude. We take $A(u)=u$ throughout
+this construction.
+
+\subsection{The inward maps at zero reciprocal amplitude}
+Let $t=1-|u|$ and put
+\[
+ a(t)=1-t,\qquad g_L(t)=-B(-1+t),\qquad g_R(t)=B(1-t).
+\]
+For $\theta=\pm1$ the reciprocal $y=1/|x|$ now satisfies
+\begin{equation}\label{eq:inward}
+ y'=a(t)/y+\theta g_j(t),\quad y(0)=h>0,\qquad
+ Y_{j,\theta}(h)=y(1),\qquad j=L,R .
+\end{equation}
+Assume $B$ is smooth with $\|B\|_\infty<1/4$. Up to $t=1/2$
+we have $y\ge\sqrt t/2$ by comparison at this barrier. Thereafter
+$y'\ge-1/4$ suffices to keep $y$ positive. Also $y\ge h-1/4$
+and $(y^2)'\le C(1+y^2)$. Thus the maps exist for all $h>0$,
+are unbounded, and have positive derivatives by the variational
+equation. At the join the two derivatives in $u$ both equal
+$-\theta B(0)$.
+
+Write $D_\theta=Y_{R,\theta}-Y_{L,\theta}$. At infinity, integration
+of \eqref{eq:inward} gives
+\begin{equation}\label{eq:inwardends}
+ D_\theta(+\infty)=\theta\int_{-1}^1 B(u)\dd u.
+\end{equation}
+In fact the equation for $y-h$ has the regular term
+$a h^{-1}/(1+(y-h)h^{-1})$ and is analytic in $1/h$ near zero.
+
+At the other end we invert the equation near $(t,y)=(0,0)$.
+Suppressing the sign in $z_j$, set
+\begin{equation}\label{eq:invert}
+ \frac{\dd t}{\dd y}=\frac{y}{1-t+\theta g_j(t)y},\qquad
+ t(h)=0,\qquad z_j(h)=-t(0)=h^2/2+O(h^3).
+\end{equation}
+For any fixed finite order of differentiation we may extend $g_j$
+to $t<0$ by a sufficiently long Taylor polynomial. The jets of the
+maps from $h>0$ are independent of the extension. Starting instead
+at $y=0$, $t=-z$ in \eqref{eq:invert}, let $E_{j,\theta}(z)$ be the
+terminal value of $y$ at $t=1$. Then
+\begin{equation}\label{eq:intercept}
+ Y_{j,\theta}(h)=E_{j,\theta}(z_j(h)),\qquad E_{j,\theta}'(0)>0 .
+\end{equation}
+Indeed, at a fixed small $y>0$ the derivative of $t$ in $z$ is
+strictly negative. On changing back at a fixed small $t>0$ we
+obtain a positive derivative of $y$ in $z$, which stays positive
+up to $t=1$. The maps are smooth at $h=0$, analytic there for
+polynomial $B$. Each finite jet depends continuously on $B$ in a
+sufficiently high $C^d$ norm. For two admissible coefficients
+$B,\widetilde B$ we have, with the norms taken over $h\in[0,+\infty]$
+on the left and $u\in[-1,1]$ on the right,
+\begin{equation}\label{eq:uniformD}
+ \|\widetilde D_\theta-D_\theta\|_\infty
+ \le 2\|\widetilde B-B\|_\infty .
+\end{equation}
+In fact the equation for $\widetilde y-y$ on each half has
+linear coefficient $-a/(\widetilde y y)\le0$ and forcing
+$\theta(\widetilde g_j-g_j)$. Integration gives the estimate for
+$h>0$, and continuity includes both endpoints.
+
+To raise the order of $D_+$ at $h=0$ we will need only its even
+coefficients. Suppose for an integer $m\ge1$ that
+\begin{equation}\label{eq:agree}
+ g_R(t)-g_L(t)=O(t^m)\qquad(t\to0).
+\end{equation}
+Along \eqref{eq:invert} we have $|t|=O(h^2)$ for $0\le y\le h$.
+At the same $t$ the right sides differ by $O(y^2h^{2m})$.
+Gronwall's inequality gives $z_R-z_L=O(h^{2m+3})$.
+Thus $D_+(h)$ equals $(E_{R,+}-E_{L,+})(z_L(h))$ up to this
+error. Its first nonzero term below degree $2m$ would have even
+degree. In particular
+\begin{equation}\label{eq:evens}
+ [h^{2j}]D_+=0\quad(0\le j<m)
+ \qquad\Longrightarrow\qquad D_+(h)=O(h^{2m}).
+\end{equation}
+
+We will maintain the conditions
+\begin{equation}\label{eq:alldomain}
+ D_+(0)=0,\qquad D_-(h)<0\quad(0\le h\le+\infty).
+\end{equation}
+For both signs $Y_{L,\theta}(0)\ge Y_{R,\theta}(0)$, so
+\eqref{eq:inmatch} gives $\cD=\R$ and no negative fixed point.
+Moreover $\int B\dd u>0$ by \eqref{eq:inwardends}. Hence $m(0)=2$
+and the displacement is positive just to the right of zero.
+
+\subsection{A strict sign on the negative branch}
+We first impose the even equations in \eqref{eq:evens} at the
+level of a first variation. The choice $m=9$ permits a strict
+inequality at $h=0$ that will separate the two signs.
+
+\begin{lemma}\label{lem:seed}
+There is a polynomial $B$ with $\|B\|_\infty<1/4$ satisfying
+\eqref{eq:agree} for $m=9$ and \eqref{eq:alldomain}, with
+$D_+(h)>0$ for $0<h\le+\infty$ and $\ord_0D_+=2m$.
+It satisfies $B'>0$, $B'''>0$, $B(-1)<0<B(1)$ and $B(0)\ne0$.
+The function $uB'-B$ has a unique zero, simple and interior.
+\end{lemma}
+
+\begin{proof}
+We vary an odd coefficient, cancel the first $m$ even Taylor
+coefficients of $D_+$ and then separate the signs on the two branches.
+
+\noindent\textbf{Step 1. Variation of the terminal values.}
+Let $s=1-u^2=2t-t^2$ and set
+\[
+ B(u)=\lambda(u+u^3)+\eps p(u),\qquad p(u)=-s^m q(s)
+\]
+for a polynomial $q$ of degree $m$ to be chosen. Then
+$g_R-g_L=2\eps p(1-t)$, so \eqref{eq:agree} holds. At $\eps=0$
+both $g_j$ equal $\lambda a(2-s)$, hence $D_\theta=0$ identically.
+Let $y_\gamma$ solve $y_\gamma'=a/y_\gamma+\gamma a(2-s)$ with
+$y_\gamma(0)=h$. Variation of constants gives
+\begin{equation}\label{eq:seedkernel}
+ \begin{aligned}
+ M_\theta(h)&=\left.\frac{D_\theta(h)}{\theta\eps}\right|_{\eps=0}
+     =\int_{-1}^1 p(u)K_{\theta\lambda}(1-|u|,h)\dd u,\\
+ K_\gamma(t,h)&=\exp\left(-\int_t^1
+       \frac{a(w)}{y_\gamma(w,h)^2}\dd w\right).
+ \end{aligned}
+\end{equation}
+Here the quotient denotes its analytic extension in $\eps$. The
+two variations add since $p$ is even. The formula extends to $h=0$
+by bounded convergence. By \eqref{eq:invert}--\eqref{eq:intercept}
+and the equation for $y-h$ at infinity, the quotients and their
+parameter derivatives are continuous on the compactified half-line.
+
+\noindent\textbf{Step 2. The even coefficients.}
+At $\lambda=0$ the solution is $y_0=\sqrt{h^2+s}$. Thus
+$K_0(t,h)=\sqrt{h^2+s}/\sqrt{1+h^2}$. We choose the initial $q$
+by the Rodrigues formula
+\begin{equation*}\tag{\theequation a}\label{eq:rodrigues}
+ s^{3/2}(1-s)^{-1/2}q(s)
+   =(-1)^m\frac{\dd^m}{\dd s^m}
+       \big(s^{m+3/2}(1-s)^{m-1/2}\big).
+\end{equation*}
+The product rule gives a polynomial of degree at most $m$ with
+$q(1)\ne0$. Integration by parts gives orthogonality to degrees
+below $m$ for the weight on the left, so $\deg q=m$. For the
+functions used below put
+\[
+ L(f)=\int_{-1}^1 p(u)\sqrt s\,f(1/s)\dd u.
+\]
+For $\lambda=0$ we have
+$M_\theta(h)=L(\sqrt{1+h^2x})/\sqrt{1+h^2}$. The image measure
+in $s$ is $(1-s)^{-1/2}\dd s$. Integration by parts $m$ times yields
+\begin{equation}\label{eq:rod}
+ L(f)=\int_0^1 s^{1/2}(1-s)^{m-1/2} f^{(m)}(1/s)\dd s.
+\end{equation}
+Indeed $(\dd/\dd s)^m(s^{m-1}f(1/s))=(-1)^m s^{-m-1}f^{(m)}(1/s)$
+by induction, and $m$ is odd. The boundary terms vanish for the
+powers through degree $m$ and for $f^{(j)}(x)=O(x^{1/2-j})$ at
+infinity, by the endpoint powers in \eqref{eq:rodrigues}.
+
+Thus $L(x^j)=0$ for $0\le j<m$, while $L(\sqrt{1+h^2x})>0$
+for $h>0$ and $L(\sqrt{x})>0$. By \eqref{eq:seedkernel}, at
+$\lambda=0$ both variations are positive on $(0,+\infty]$ and
+have first nonzero coefficient
+$\binom{1/2}{m}L(x^m)>0$ at degree $2m$ in $h$. Differentiation
+in $h^2$ under the integral through order $m$ is justified by the
+factor $s^m$.
+
+Fix the leading coefficient of $q$. Using the analytic extension
+in \eqref{eq:seedkernel}, we differentiate
+\[
+ \big([h^{2j}](D_+/\eps)\big)_{0\le j<m}
+\]
+with respect to the lower coefficients of $q$ at $\lambda=\eps=0$.
+The differential is invertible. After a triangular change of rows,
+the tests are integration against $s^{m-1-j}$ for $0\le j<m$
+with the positive weight $s^{3/2}(1-s)^{-1/2}$. The implicit
+function theorem gives an analytic choice of the lower coefficients
+in $\lambda,\eps$ keeping these rows zero. By \eqref{eq:evens}
+the adjusted quotient $(D_+/\eps)/h^{2m}$ extends across $h=0$,
+including at $\eps=0$. Its value at $h=0$ stays positive.
+Away from zero, $D_+/\eps$ remains positive up to $h=+\infty$
+by compactness.
+
+\noindent\textbf{Step 3. Separation at infinite amplitude.}
+Use the adjusted polynomial at $\eps=0$. For $h=0$ we have
+\[
+ y_0=\sqrt s,\qquad
+ \left.\partial_\gamma y_\gamma\right|_0=2s/3-s^2/5,
+\]
+by differentiating $\dd y_\gamma/\dd s=1/(2y_\gamma)+\gamma(2-s)/2$
+and using the integrating factor $\sqrt s$. For $h>0$ variation
+of constants gives $|\partial_\gamma y_\gamma|\le2t$, since the
+homogeneous coefficient is nonpositive. This passes to $h=0$
+by \eqref{eq:invert}. Since $y_\gamma\ge\sqrt t/2$ near zero,
+$|\partial_\gamma(a/y_\gamma^2)|=O(t^{-1/2})$ uniformly.
+We may differentiate in \eqref{eq:seedkernel}. For $0<t\le1$,
+\[
+ \left.\partial_\gamma\log K_\gamma(t,0)\right|_0
+   =\tfrac43(1-\sqrt s)-\tfrac2{15}(1-s^{3/2}).
+\]
+The derivatives of $p$ cancel in $M_--M_+$ at $\lambda=0$.
+Since $M_+(0)$ stays zero, we obtain
+\begin{equation}\label{eq:signseed}
+ \left.\frac{\dd M_-(0)}{\dd\lambda}\right|_0
+ =\frac43\left(2L(x^{-1/2})-\tfrac15L(x^{-3/2})\right)>0 .
+\end{equation}
+Indeed \eqref{eq:rod} gives $L(x^{-1/2})<0$, and the ratio of
+the beta integrals is
+\[
+ \frac{L(x^{-3/2})}{L(x^{-1/2})}
+  =(2m+1)\frac{m+2}{2m+5/2}=\frac{418}{41}>10.
+\]
+By continuity \eqref{eq:signseed} gives
+$\partial_\lambda M_-(h)>0$ for small $h,\lambda\ge0$.
+Away from $h=0$ we already have positivity of $M_-$ at $\lambda=0$,
+including infinity. Thus for fixed small
+$\lambda>0$, $M_->0$ on $[0,+\infty]$. Taking $\eps>0$ sufficiently
+small gives $D_-<0$ there and the assertions for $D_+$ from Step~2.
+
+With the same order of choices we obtain the norm, derivative and
+endpoint inequalities. Also $p(0)=-q(1)\ne0$ persists. Every zero
+of $uB'-B$ has $u=O(\eps^{1/3})$ for fixed $\lambda$. Under
+$u=\eps^{1/3}w$, $(uB'-B)/\eps$ tends in $C^1$ on bounded sets to
+$2\lambda w^3-p_0(0)$, where $p_0$ is taken at $(\lambda,0)$.
+The unique real zero of the limit is simple, as required.
+\end{proof}
+\section{An exhaustive sequence of contacts}\label{sec:exhaustion}
+Starting with Lemma~\ref{lem:seed}, we will replace a zero of order
+$2m$ at $h=0$ by one of order $2m+2$ there and a zero of prescribed
+order $k$ at a small $h=\rho$. At the scale $\xi=h/\rho$ the old
+leading term contributes a monomial in $z=\xi^2$. The perturbation
+contributes an integral with kernel $\sqrt{\xi^2+2w}$, the solution
+of $V'=1/V$ starting at $\xi>0$, extended to $\xi=0$ by continuity.
+We count the zeros of their sum $H(z)$ in \eqref{eq:onecontact}
+to exclude extra cycles on this scale.
+
+\subsection{The zeros of the limiting function}
+We choose the density so that $H$ vanishes at one and to order
+at least $m+1$ at zero.
+The zero mean imposed below also reduces the effect of the
+perturbation at earlier contacts.
+
+\begin{lemma}\label{lem:onecontact}
+Let $m,k\ge1$ be integers and let $b,c$ be nonzero real numbers.
+There is a mean-zero $p_*\in C^\infty_c(1,2)$ such that
+\begin{equation}\label{eq:onecontact}
+ H(z)=bz^m+c\int_1^2 p_*(w)\sqrt{z+2w}\dd w
+\end{equation}
+has exactly two zeros on $[0,\infty)$, of order $m+1$ at zero and
+$k$ at one. On replacing $p_*$ in \eqref{eq:onecontact} by a variable $p$,
+consider the Taylor coefficients through degrees $m,k$ at zero
+and one, respectively. Their differential is an isomorphism on
+some finite-dimensional space of mean-zero test functions
+containing $p_*$.
+\end{lemma}
+
+\begin{proof}
+Write $I(z)=\int_1^2 p_*(w)\sqrt{z+2w}\dd w$. The condition
+$H(1)=0$ requires $I(1)=-b/c\ne0$, and cancellation at zero
+requires $I(z)=-(b/c)z^m+O(z^{m+1})$. We interpolate the coefficients
+of $H$ and count its zeros by two successive Laplace transforms.
+
+\noindent\textbf{Step 1. Interpolation.}
+The mean and the coefficients to be set to zero give, up to nonzero
+factors, the functions
+\begin{equation}\label{eq:sqrtrows}
+ 1,\qquad w^{1/2-j}\ (0\le j\le m),\qquad
+ (1+2w)^{1/2-j}\ (0\le j<k).
+\end{equation}
+They are independent even if we include $j=k$ in the last group.
+A relation extends to $w>0$. The half-integer powers of $w$ cannot
+give a function analytic at zero unless all their coefficients
+vanish. The other powers are independent by their distinct
+exponents in $1+2w$.
+
+Choose $m+k+2$ distinct points in $(1,2)$ at which the evaluation
+matrix for \eqref{eq:sqrtrows} is invertible. Such evaluations
+span the dual by independence. Replacing them by integration against
+nonnegative smooth bumps of mass one in small disjoint neighborhoods
+preserves invertibility. The unique combination $p_*$ of the bumps
+satisfying the conditions is nonzero since $b\ne0$. It has at most
+$m+k+1$ sign changes. Restricted to the mean-zero subspace the
+remaining rows give an isomorphism. Independence with the extra
+row permits us to add one mean-zero direction to control the
+coefficient of degree $k$ at one.
+
+\noindent\textbf{Step 2. Counting zeros.}
+Let $f$ be a nonzero integrable real density on the positive half-line
+with exponential decay and at most $l$ sign changes. Its Laplace
+transform $\mathcal L f(z)=\int_0^\infty e^{-zs}f(s)\dd s$ has at
+most $l$ zeros on $[0,\infty)$ with multiplicity. This is immediate
+for a density of one sign. Otherwise take $a$ between consecutive
+sign intervals. Since
+\[
+ \frac{\dd}{\dd z}\big(e^{az}\mathcal L f(z)\big)
+ =e^{az}\mathcal L\big((a-s)f(s)\big)(z)
+\]
+and $(a-s)f(s)$ has one fewer sign change, the assertion follows
+by induction and Rolle's theorem.
+
+Since $\int_0^\infty(1-e^{-s})s^{-3/2}\dd s=2\sqrt\pi$ and
+$\int_1^2 p_*\dd w=0$, we have
+\[
+ H(z)=bz^m+\int_0^\infty e^{-zs}F(s)\dd s,\qquad
+ F(s)=-\frac{c}{2\sqrt\pi\,s^{3/2}}\int_1^2 p_*(w)e^{-2ws}\dd w .
+\]
+The inner transform has a zero at zero. Thus $F=O(s^{-1/2})$
+there, and $F$ has at most $m+k$ zeros on $(0,\infty)$ by the
+sign-change bound. It decays exponentially at infinity. Its moments
+of orders $0,\ldots,m-1$ vanish by the conditions on $H$.
+
+For $1\le j\le m$ the $j$-fold primitive $F_j$ from zero satisfies
+\[
+ F_j(s)=\int_0^s\frac{(s-t)^{j-1}}{(j-1)!}F(t)\dd t
+       =-\int_s^\infty\frac{(s-t)^{j-1}}{(j-1)!}F(t)\dd t .
+\]
+Thus $F_j$ vanishes at zero and decays exponentially at infinity.
+Each integration reduces the upper bound on interior zeros by one.
+Indeed, if we select interior zeros of $F_j$ of total order $l$,
+Rolle's theorem starting at zero gives at least $l$ zeros of
+$F_j'$ up to the last selected zero, including repeated zeros.
+There is another extremum afterwards because $F_j$ tends to zero.
+For $l=0$ this last argument applies on the whole half-line. The primitive cannot be identically zero
+on a tail by analyticity on $(0,\infty)$ and $F\ne0$.
+Consequently $F_m$ has at most $k$ interior zeros.
+
+Now integration by parts gives
+\[
+ H(z)/z^m=b+\int_0^\infty e^{-zs}F_m(s)\dd s \qquad(z>0)
+\]
+with analytic extension across zero. Its derivative is the transform
+of $-sF_m$, hence has at most $k$ zeros with multiplicity on
+$[0,\infty)$. The prescribed zeros of the quotient at zero and one
+therefore exhaust the bound $k+1$ from Rolle's theorem.
+\end{proof}
+
+\subsection{An exact polynomial perturbation}
+We construct a polynomial perturbation for which the scaled
+difference in \eqref{eq:sqrtlimit} tends to $H(\xi^2)$ with $H$
+as in \eqref{eq:onecontact}. At each small scale $\rho>0$ we match
+the finite lists of coefficients in \eqref{eq:joint} exactly.
+For distinct earlier zeros $h_j>0$ of orders $k_j$, let
+$\mathcal J(B)$ be the list of Taylor
+coefficients of $D_+$ at the $h_j$ through degrees $k_j$, including
+the leading nonzero coefficients. We allow the list to be empty.
+The old solutions stay away from $y=0$, so these functionals and
+their differentials depend continuously on $B$ in the uniform norm.
+
+\begin{lemma}\label{lem:analyticstep}
+Let $B$ be polynomial with $\|B\|_\infty<1/4$ satisfying
+\eqref{eq:agree} for $m\ge9$. Suppose $D_+$ has order $2m$ at
+zero, its only zeros on $(0,+\infty]$ are the finitely many
+$h_j$ of orders $k_j$, and $\mathcal J'(B)$ is onto on polynomial
+variations.
+
+For each $k\ge1$ and all sufficiently small $\rho>0$ there is
+a polynomial change of $B$ preserving $\mathcal J$ and giving
+\eqref{eq:agree} with $m+1$. The new difference has order $2m+2$
+at zero and exactly one additional zero on $(0,+\infty]$, of order
+$k$ at $\rho$. The differential for the enlarged list, including
+$\rho$ through degree $k$, remains onto. The change tends to zero
+in $C^{\lfloor m/2\rfloor}[-1,1]$ and uniformly on the complex disc
+$|(1+u)/2|\le1-\sqrt\rho$.
+\end{lemma}
+
+\begin{proof}
+We first solve the interpolation problem with a smooth change near
+$u=1$ and a polynomial correction at the old points. We then
+approximate at fixed $\rho$, solve the equations again with
+polynomials and exclude other zeros on three ranges of $h$.
+
+\noindent\textbf{Step 1. Variations at the endpoint and the old points.}
+Let $l$ be the length of $\mathcal J$. We choose a linear family
+of polynomials $P_v$, $v\in\R^l$, whose jets through degree $m$
+vanish at both endpoints and for which
+$v\mapsto\mathcal J'(B)P_v$ is invertible.
+Indeed, start with independent images by surjectivity. The rows
+are integrals against bounded kernels, smooth on each half, by
+variation of constants in \eqref{eq:inward} and differentiation at
+$h_j>0$. We can cut off the directions near both endpoints with
+arbitrarily small changes in their images. We then divide by
+$(1-u^2)^{m+1}$, approximate uniformly by polynomials and restore
+this factor.
+
+Let $d=[t^m](g_R-g_L)$ and let $\chi$ be a smooth cutoff equal
+to one near zero and zero for arguments at least one. In addition
+to $\rho^{2m+1}P_v$ on the whole interval, add on the right only
+in $t=1-u$ the function
+\begin{equation}\label{eq:localend}
+ \rho^{2m-3}p(t/\rho^2)-d t^m\chi(t/\rho^2),\qquad
+ p\in C^\infty_c(1,2),\qquad\int_1^2 p(w)\dd w=0 .
+\end{equation}
+This cancels the degree-$m$ mismatch in \eqref{eq:agree}. We use
+bounded parameters in any fixed finite-dimensional family of $p$
+and $v$. All the following limits include first derivatives in
+these parameters.
+
+\noindent\textbf{Step 2. The limit near the new zero.}
+Set $b=[h^{2m}]D_+\ne0$ and use a tilde for the change by
+$\rho^{2m+1}P_v$ alone. For the full smooth change we claim
+\begin{equation}\label{eq:sqrtlimit}
+ \frac{D_+^{\rm new}(\rho\xi)}{\rho^{2m}}
+ \longrightarrow b\xi^{2m}
+   +E_{R,+}'(0)\int_1^2 p(w)\sqrt{\xi^2+2w}\dd w
+\end{equation}
+on bounded intervals of $\xi\ge0$, with any fixed number of
+derivatives. The unperturbed term follows by Taylor expansion.
+The polynomial correction contributes $O(\rho^{2m+1})$ before
+division by smooth dependence in \eqref{eq:invert}--\eqref{eq:intercept}.
+
+For the local term use $t=\rho^2 w$, $y=\rho V$ up to $w=2$.
+The positive right branch satisfies
+\[
+ \frac{\dd V}{\dd w}=\frac{1-\rho^2w}{V}+
+ \rho\widetilde g_R(\rho^2 w)
+ +\alpha p(w)-d\beta w^m\chi(w),\qquad V(0)=\xi ,
+\]
+where $\alpha=\rho^{2m-2}$ and $\beta=\rho^{2m+1}$. Treat
+$\alpha,\beta$ temporarily as independent small parameters.
+At $\rho=\alpha=\beta=0$ we have $V=\sqrt{\xi^2+2w}$.
+The terminal value $V(2)$ depends smoothly on all the variables
+even at $\xi=0$, by first using $V$ as independent variable as in
+\eqref{eq:invert}. Differentiating $(V^2/2)'$ gives
+\[
+ \left.\partial_\alpha(V(2)^2/2)\right|_{\rho=\alpha=\beta=0}
+   =\int_1^2 p(w)\sqrt{\xi^2+2w}\dd w .
+\]
+
+For the remaining passage we use the polynomial base with the
+global correction. Solving \eqref{eq:invert} backwards from
+$(t,y)=(2\rho^2,\rho V(2))$ for this base gives the intercept
+\[
+ z=\rho^2(V(2)^2/2-2)+O(\rho^3)
+\]
+with smooth remainder in $\rho,V(2)$ and the parameters. Indeed,
+the inverse right side is $y(1+O(\rho))$ on this segment.
+Subtracting the intercept for $\alpha=\beta=0$ therefore multiplies
+the variation of $V(2)^2/2$ by $\rho^2$, up to
+$O(\rho^3(|\alpha|+|\beta|))$. The derivative of the terminal map
+$\widetilde E_{R,+}$ there tends to $E_{R,+}'(0)$. Since
+$\rho^2\alpha=\rho^{2m}$ and $\beta=o(\alpha)$, the smooth
+expansions give \eqref{eq:sqrtlimit}, including its derivative
+assertions.
+
+\noindent\textbf{Step 3. Simultaneous interpolation.}
+Take $c=E_{R,+}'(0)>0$ and fix $p_*$ and $H$ from
+Lemma~\ref{lem:onecontact}. For $S(\xi)=\rho^{-2m}D_+^{\rm new}(\rho\xi)$
+the limit in \eqref{eq:sqrtlimit} depends on $p$ and equals $H(\xi^2)$
+at $p=p_*$.
+
+For sufficiently small $\rho>0$ we vary $p$ in the space of
+Lemma~\ref{lem:onecontact} and $v$ in $\R^l$, keeping $H$ fixed.
+We solve the finite system
+\begin{equation*}\tag{\theequation a}\label{eq:joint}
+ \begin{aligned}
+ [\xi^{2j}]S&=0 &&(0\le j\le m),\\
+ [z^j]S(1+z)&=[z^j]H((1+z)^2) &&(0\le j\le k),\\
+ \rho^{-2m-1}\big(\mathcal J(B^{\rm new})-\mathcal J(B)\big)&=0 .
+ \end{aligned}
+\end{equation*}
+The only nonzero target is
+$[z^k]H((1+z)^2)=2^k H^{(k)}(1)/k!$.
+At zero the even coefficients of the limit are the coefficients
+in $\xi^2$. At one the change of variable $z\mapsto2z+z^2$ acts
+triangularly with diagonal $2^j$. Thus the limiting differential
+in $p$ for these two lists is invertible by Lemma~\ref{lem:onecontact}.
+
+For each entry of $\mathcal J$, its variation on the right has a smooth
+kernel $W_0(t)$ near zero. By the zero mean in \eqref{eq:localend},
+\[
+ \rho^{2m-1}\int_1^2 p(w)W_0(\rho^2w)\dd w
+ =\rho^{2m+1}W_0'(0)\int_1^2 wp(w)\dd w+O(\rho^{2m+3}).
+\]
+The cutoff contributes $O(\rho^{2m+2})$. The quadratic remainder
+in the uniform norm is $O(\rho^{4m-6})$ by analytic dependence
+near each $h_j>0$, also after a first parameter derivative.
+Thus the scaled change in $\mathcal J$ tends to
+$\mathcal J'(B)P_v+\Lambda(p)$ for a linear map $\Lambda$.
+
+For $X=(p,v)$ let $\mathcal F_\rho(X)$ be the residual vector in
+\eqref{eq:joint} (left minus right). Its limit $\mathcal F_0$ is affine
+with invertible block triangular derivative $L$. Its zero $X_0$
+has first component $p_*$. On a small closed ball about $X_0$,
+convergence is $C^1$. Thus
+$X\mapsto X-L^{-1}\mathcal F_\rho(X)$ has derivative tending
+uniformly to zero and takes $X_0$ to $X_0+o(1)$. For small $\rho$
+it contracts the ball into itself. The solution $X_\rho$ tends to
+$X_0$ and $D\mathcal F_\rho(X_\rho)$ is invertible.
+
+\noindent\textbf{Step 4. Polynomial approximation at fixed scale.}
+Put $z=(1+u)/2$. The terms in \eqref{eq:localend} are supported
+where $1-\rho^2\le z\le1$. For fixed small $\rho$ we can approximate
+each such smooth function $f$ by real polynomials in any fixed
+$C^a[0,1]$ norm, preserving the endpoint jets through degree $m$,
+with the polynomials arbitrarily small on $|z|\le1-\sqrt\rho$.
+
+For $N>a$ and $1\le j\le a$ the $j$th derivative of the Bernstein
+polynomial of degree $N$ is a Bernstein sum of degree $n=N-j$ with
+entries $\frac{N!}{n!}\Delta_{1/N}^j f(i/N)$ for $0\le i\le n$.
+The forward difference satisfies
+\[
+ \Delta_{1/N}^j f(i/N)=\int_{[0,1/N]^j}
+ f^{(j)}(i/N+t_1+\cdots+t_j)\dd t_1\cdots\dd t_j .
+\]
+Since $N!/n!\sim N^j$ and $|i/N+t_1+\cdots+t_j-i/n|\le j/N$, the entries
+are $f^{(j)}(i/n)+o(1)$ uniformly in $i$. Under the Bernstein weights
+of degree $n$ at $z\in[0,1]$, $i/n$ has mean $z$ and variance
+$z(1-z)/n\le1/(4n)=1/[4(N-j)]$. Uniform continuity of $f^{(j)}$
+for $0\le j\le a$ gives $C^a$ convergence.
+
+On the disc we have $|1-z|\le2$. In the original polynomial only indices
+$N-r$ with $r\le N\rho^2$ contribute. Since
+\[
+ \sum_{r\le N\rho^2}\binom Nr 2^r
+ \le(\rho^2)^{-N\rho^2}(1+2\rho^2)^N,
+\]
+the modulus is at most $\|f\|_\infty b_\rho^N$ with
+\[
+ b_\rho=(1-\sqrt\rho)^{1-\rho^2}(\rho^2)^{-\rho^2}(1+2\rho^2)<1 .
+\]
+Here $\log b_\rho\sim-\sqrt\rho$. For $a\ge m$ the Hermite
+interpolation polynomial correcting both endpoint jets tends to
+zero on the interval and on the disc, as its degree is bounded.
+
+We apply the approximation to a basis of the functions $p$ in
+\eqref{eq:localend} after scaling and to the fixed cutoff term.
+At fixed $\rho$ and sufficiently large $a$, the polynomial
+approximations give residuals in \eqref{eq:joint} converging to
+$\mathcal F_\rho$ in $C^1$ near $X_\rho$ by
+\eqref{eq:invert}--\eqref{eq:intercept} and the variational equations.
+By contraction we again solve \eqref{eq:joint} exactly, arbitrarily
+close to $X_\rho$, with invertible differential. Projecting onto
+the enlarged list and undoing the
+scalings gives surjectivity on polynomial variations. The endpoint
+jets retain \eqref{eq:agree} with $m+1$.
+
+For $j\le\lfloor m/2\rfloor$ the smooth terms in \eqref{eq:localend}
+have $C^j$ norms $O_j(\rho^{2m-3-2j})$, which tend to zero. We can
+take the approximation errors and the disc norms of these polynomials
+below $\rho^{2m+1}$. The fixed polynomial directions $P_v$ have
+the prefactor $\rho^{2m+1}$. This proves both smallness assertions.
+
+\noindent\textbf{Step 5. Exclusion on the full half-line.}
+Fix a large $M$. On $0\le h\le M\rho$ use the variable $\xi=h/\rho$.
+For the polynomial perturbations, $S$ converges to $H(\xi^2)$ in
+$C^{\max(2m+2,k)}[0,M]$, since at each fixed $\rho$ we may make
+the approximation errors in these scaled norms arbitrarily small.
+By \eqref{eq:joint}, $S$ has order $k$ at one. At zero the even
+conditions in \eqref{eq:joint} and \eqref{eq:agree}--\eqref{eq:evens}
+with $m+1$ give order at least $2m+2$. By Lemma~\ref{lem:onecontact},
+$H(\xi^2)$ has exactly these two zeros, of orders $2m+2$ at zero
+and $k$ at one. Taylor's formula near them and compactness off
+their neighborhoods give the same conclusion for $S$ at small $\rho$.
+
+Choose $h_*>0$ small enough that $|D_+(h)|\ge |b|h^{2m}/2$
+for $0<h\le h_*$. On $M\rho\le h\le h_*$ we claim that
+\begin{equation}\label{eq:middlegap}
+ |D_+^{\rm new}(h)-D_+(h)|
+ \le C\big(\rho^{2m-1}(h+\rho)+\rho^{2m+1}\big)
+\end{equation}
+with $C$ independent of $M$. The parameters stay in the fixed ball
+of Step~3. Along the segment between the old and new coefficients
+the variation kernel of the positive branch on either half is
+\[
+ \exp\left(-\int_t^1 a/y^2\dd w\right)
+ =\frac{y(t)}{y(1)}\exp\left(\int_t^1 g_j/y\dd w\right)
+ \le C_1(h+\sqrt t).
+\]
+Indeed, integrating $(\log y)'$ gives the equality. The barriers
+for \eqref{eq:inward} bound $\int_0^1 1/y\dd w$ uniformly, bound
+$y(1)$ from below and give $y(t)\le h+C_2\sqrt t$. On the support
+of \eqref{eq:localend} we have $\sqrt t\le\sqrt2\,\rho$, and the
+local terms have $L^1$ norm $O(\rho^{2m-1})$. The global change
+and approximation errors contribute $O(\rho^{2m+1})$, proving
+\eqref{eq:middlegap}. After division by $h^{2m}$ the right side is
+at most $C(M^{1-2m}+M^{-2m}+\rho M^{-2m})$. We can first choose
+$M$ large and then $\rho$ small to exclude zeros here.
+
+On $[h_*,+\infty]$ we have uniform convergence, convergence of all
+required derivatives near the old zeros and exact preservation of
+their jets. Taylor's formula there and compactness elsewhere exclude
+further zeros.
+\end{proof}
+
+\subsection{Exhaustion in the smooth limit}
+At each stage the complete list is known. To retain exhaustion
+in the limit we control the tail on a growing sequence of compact
+sets in the reciprocal variable, including $h=+\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:halfopen}]
+Start with Lemma~\ref{lem:seed}. At stage $n\ge1$ apply
+Lemma~\ref{lem:analyticstep} with $m=8+n$, $k=k_n$, choosing
+$h_n=\rho<1/L_n$ and also $h_n<h_{n-1}/2$ for $n>1$. Require
+both norms of the change in that lemma to be at most $\delta 2^{-n}$
+for fixed small $\delta>0$. The polynomials converge in every
+$C^j[-1,1]$ and locally uniformly in $|(1+u)/2|<1$.
+Thus their limit $B$ is smooth on $[-1,1]$ and real analytic on
+$[-1,1)$. By smallness in $C^3$ we retain the strict inequalities
+on the coefficients in Lemma~\ref{lem:seed}, the single simple zero
+of $uB'-B$ and, by \eqref{eq:uniformD}, $D_-<0$ on the compactified
+half-line. The equality $D_+(0)=0$ and all prescribed jets pass to
+the limit.
+
+After each stage $n$ choose a tolerance $\tau_n>0$ in the $C^1$
+norm of $B$ within which preservation of the prescribed jets
+excludes further zeros on $[h_n/2,+\infty]$. Such a tolerance exists
+by the compactness and Taylor argument in Step~5 of
+Lemma~\ref{lem:analyticstep}. At each stage $j>n$ require also that
+the $C^1$ change be smaller than $2^{n-j-1}\tau_n$ for every $n<j$.
+There are finitely many requirements at any stage, and the sum for
+each $n$ is at most $\tau_n/2$. These intervals exhaust
+$(0,+\infty]$.
+
+By \eqref{eq:alldomain} and \eqref{eq:inmatch} the return is defined
+on $\R$, $m(0)=2$, and the nonzero fixed points are precisely
+$r_n=1/h_n$ of orders $k_n$. The displacement is positive just
+to the right of zero by \eqref{eq:inwardends}. Its sign immediately
+to the right of $r_n$ is the leading sign there, hence
+$(-1)^{k_1+\cdots+k_n}$. Since $B'''>0$, $(1,u,u^2,B)$ is ECT on
+the closed interval by Rolle's theorem. The function $A=u$ has
+a simple zero at zero, distinct from that of $B$, and $W=uB'-B$.
+An affine time change completes the proof.
+\end{proof}
+
+\section*{Acknowledgment of AI assistance}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in
+developing and checking mathematical arguments, searching the
+literature, preparing and revising the manuscript, and preparing and
+running reproducible computational materials. The mathematical
+conclusions are based on the arguments presented in the paper. The
+author takes responsibility for the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{AGG}
+M.~J. \'Alvarez, A.~Gasull and H.~Giacomini,
+A new uniqueness criterion for the number of periodic orbits of Abel
+equations, \emph{J. Differential Equations} \textbf{234} (2007), 161--176.
+\href{https://doi.org/10.1016/j.jde.2006.11.004}{doi:10.1016/j.jde.2006.11.004}.
+\href{https://arxiv.org/abs/math/0602468}{arXiv:math/0602468}.
+
+\bibitem{BrY}
+M.~Briskin and Y.~Yomdin,
+Tangential version of Hilbert 16th problem for the Abel equation,
+\emph{Mosc. Math. J.} \textbf{5} (2005), 23--53.
+\href{https://doi.org/10.17323/1609-4514-2005-5-1-23-53}{doi:10.17323/1609-4514-2005-5-1-23-53}.
+
+\bibitem{FRY}
+J.-P. Francoise, N.~Roytvarf and Y.~Yomdin,
+Analytic continuation and fixed points of the Poincar\'e mapping
+for a polynomial Abel equation, \emph{J. Eur. Math. Soc.}
+\textbf{10} (2008), 543--570.
+\href{https://doi.org/10.4171/JEMS/122}{doi:10.4171/JEMS/122}.
+
+\bibitem{HTZ}
+J.~Huang, R.~Tian and Y.~Zhao,
+A Chebyshev criterion for at most two non-zero limit cycles in Abel
+equations, \emph{Nonlinearity} \textbf{39} (2026), 015030.
+\href{https://doi.org/10.1088/1361-6544/ae3b8f}{doi:10.1088/1361-6544/ae3b8f}.
+Numbering from \href{https://arxiv.org/abs/2506.14091v2}{arXiv:2506.14091v2}.
+
+\bibitem{HTZ2}
+J.~Huang, R.~Tian and Y.~Zhao,
+On the number of limit cycles in generalized Abel equations with
+coefficients having the Chebyshev property, \emph{Canad. J. Math.},
+accepted manuscript, online 11 December 2026.
+\href{https://doi.org/10.4153/S0008414X26102867}{doi:10.4153/S0008414X26102867}.
+Numbering from \href{https://arxiv.org/abs/2608.15618v1}{arXiv:2608.15618v1}.
+
+\bibitem{LinsNeto}
+A.~Lins Neto,
+On the number of solutions of the equation
+$dx/dt=\sum_{j=0}^n a_j(t)x^j$, $0\le t\le1$, for which $x(0)=x(1)$,
+\emph{Invent. Math.} \textbf{59} (1980), no.~1, 67--76.
+\href{https://doi.org/10.1007/BF01390315}{doi:10.1007/BF01390315}.
+\end{thebibliography}
+\end{document}

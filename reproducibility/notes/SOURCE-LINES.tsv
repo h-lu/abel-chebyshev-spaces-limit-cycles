@@ -1,0 +1,13 @@
+first	last	source	from	through
+1	61	paper/main.tex	1	61
+62	270	paper/introduction.tex	1	209
+271	333	paper/return.tex	1	63
+334	356	figures/matching.tex	1	23
+357	388	paper/return.tex	65	96
+389	667	paper/finite.tex	1	279
+668	1113	paper/outward.tex	1	446
+1114	1340	paper/inward.tex	1	227
+1341	1737	paper/exhaustion.tex	1	397
+1738	1746	paper/main.tex	68	76
+1747	1789	paper/references.tex	1	43
+1790	1790	paper/main.tex	78	78

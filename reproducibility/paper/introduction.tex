@@ -1,0 +1,209 @@
+\begin{abstract}
+Huang, Tian and Zhao asked whether the dimension of a common
+extended Chebyshev space for the coefficients of a reduced Abel
+equation bounds the number of limit cycles. We prove that no such
+bound holds in any dimension $d\ge4$, even for polynomial spaces
+with a positive generator. In dimension four we adjoin a polynomial
+to $1,t,t^2$ for each finite list of distinct nonzero real numbers.
+We realize exactly these nonzero closed initial values with arbitrary
+multiplicities and any multiplicity at least two at zero.
+In dimension four we also construct a smooth equation with infinitely
+many isolated closed solutions whose initial values approach both
+ends of a bounded return domain. In another smooth equation the
+return is defined on the real line and its nonzero fixed points form
+a positive sequence tending to infinity with prescribed multiplicities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+If every nonzero linear combination of the coefficients of an
+Abel equation has at most three zeros, how many limit cycles can
+the equation have? We consider
+\begin{equation}\label{eq:abel}
+ x'=A(t)x^3+B(t)x^2,\qquad 0\le t\le T,
+\end{equation}
+where $T>0$ and $A,B$ are continuous and real. Following
+Huang, Tian and Zhao \cite[\S1]{HTZ}, we call a solution
+\emph{closed} if it exists on $[0,T]$ and $x(T)=x(0)$.
+A \emph{limit cycle} is an isolated closed solution.
+The coefficients need not have equal values at the two endpoints.
+
+Huang, Tian and Zhao \cite[Theorem~1]{HTZ} proved a sharp bound of
+two nonzero limit cycles, counted with multiplicity, when $A,B$
+belong to a common three-dimensional extended Chebyshev space with
+a positive generator. In their version of the Smale--Pugh problem
+\cite[question after Theorem~4]{HTZ} they ask for a bound depending
+only on the dimension, starting with dimension four.
+For every fixed $d\ge4$ we obtain arbitrarily many simple nonzero
+cycles by varying the $d$-dimensional polynomial space
+(Corollary~\ref{cor:dimension}). In dimension four we can prescribe
+the entire finite list. With smooth coefficients a single equation
+can have infinitely many limit cycles.
+
+\subsection{The coefficient space and the finite prescription}
+For the coefficient space we follow \cite[\S1]{HTZ}, counting zeros
+on $[0,T)$ and requiring the first generator $f_0$ to be positive
+on $[0,T]$. The zero bounds in our examples hold on the closed
+interval. Derivatives at endpoints are one-sided. A zero at which all
+derivatives through order $j$ vanish counts at least $j+1$ times.
+
+\begin{definition}\label{def:et}
+Linearly independent functions $f_0,\ldots,f_n$ in
+$C^n[0,T)\cap C[0,T]$ form an \emph{extended Chebyshev system}
+(ET) on $[0,T)$ if every nonzero member of their span has at most
+$n$ zeros there, counting multiplicities. The system is
+\emph{extended complete Chebyshev} (ECT) if the bound is $j$ for
+the span of $f_0,\ldots,f_j$ for each $0\le j\le n$. On $[0,T]$
+we require $C^n$ regularity and count zeros also at $T$.
+\end{definition}
+
+To count closed solutions, let $\Pi(r)=x(T,r)$ be the return
+of the solution with $x(0,r)=r$.
+Its domain $\cD$ consists of all $r\in\R$ for which this solution
+exists on $[0,T]$. At an isolated fixed point $r$ let $m(r)$ be
+the order of vanishing of $\Pi-\id$ there. A simple fixed point is
+hyperbolic. Since $\Pi(0)=0$ and $\Pi'(0)=1$, we count zero separately.
+
+The restriction $m(0)\ge2$ is sufficient for any finite prescription.
+Where $A,B$ are differentiable, write $W=AB'-A'B$.
+
+\begin{mainthm}\label{thm:finite}
+Let $T>0$ and $k\ge0$. Given $k$ distinct nonzero real numbers
+$r_1,\ldots,r_k$ and integers $m_0\ge2$, $m_i\ge1$ for $1\le i\le k$,
+put
+\[
+ N=m_0-2+\sum_{i=1}^k m_i.
+\]
+There is a polynomial $f$ of degree at most $\max(3,2N-2)$ for
+which $(1,t,t^2,f)$ is ECT on $[0,T]$ and there are $A,B$ in its
+span such that the fixed points of $\Pi$ are exactly
+$0,r_1,\ldots,r_k$, of orders $m_0,m_1,\ldots,m_k$, respectively.
+If $N\ge1$, we can require simultaneously that
+\begin{itemize}
+\item $A,B$ are strictly increasing with distinct simple interior
+zeros and $B$ is affine,
+\item every nonzero member of $\Span(A,B)$ takes both signs and
+some member has three simple interior zeros,
+\item $W$ has just one zero, simple and interior.
+\end{itemize}
+\end{mainthm}
+
+By allowing the polynomial degree to grow, Lins Neto \cite{LinsNeto}
+obtained at least $K$ cycles for any $K\ge1$, as recalled in
+\cite[\S1, after (2)]{HTZ}.
+In Theorem~\ref{thm:finite} we can choose a new fourth polynomial
+$f$ for each list. Its degree may grow even though $f$ can be as
+close to $t^3$ as desired in any fixed $C^q$ norm. Bounds for fixed
+degrees of $A$ and $B$ in $t$, including the sharp count when both
+degrees are at most three, are separate questions.
+
+In \cite[Problem~1]{HTZ2} the same dimension question for
+\eqref{eq:abel} concerns ordinary Chebyshev systems on $[0,T)$,
+still continuous up to $T$ with $f_0>0$ on $[0,T]$. Only distinct
+zeros count in this condition. Since ET implies it, taking $m_i=1$
+for $i\ge1$ in Theorem~\ref{thm:finite} gives a negative answer.
+
+In a three-dimensional ET space, $A,B\in C^2[0,T)$. If they are
+independent and $W(t_0)=0$ there, some nonzero $g\in\Span(A,B)$
+satisfies $g(t_0)=g'(t_0)=0$. The ET bound gives $g''(t_0)\ne0$
+and excludes other zeros on $[0,T)$. Hence $g$ has constant weak sign
+on $[0,T]$ by Taylor's theorem and continuity at $T$, as in the proof
+of \cite[Proposition~8]{HTZ}. For smooth $A,B$ this gives at most
+one nonzero cycle by \cite[Theorem~A]{AGG}. With three zeros allowed,
+a double zero leaves room for a sign change. Theorem~\ref{thm:finite}
+realizes arbitrary finite counts with just one simple zero of $W$.
+
+On $[-1,1]$ we perturb $x'=ux^2$. Since its solutions are even,
+an odd cubic in the perturbation of $A$ can keep the third derivative
+positive without affecting the first variation of the return. We use
+the even part to interpolate a Cauchy integral of the type studied
+by Briskin and Yomdin \cite{BrY} and obtained in
+\cite[Lemma~3.2]{HTZ2} for $p=2$, $q=3$.
+
+For these powers Huang, Tian and Zhao \cite[Theorem~2.1(iii)]{HTZ2}
+bound the number of roots $r\ne0$ of a nontrivial first variation
+in the unperturbed domain, counting multiplicities. In each truncation
+of their sequence of analytic generators, take the even parts in order
+and omit the identically zero terms. Hypothesis (H$_2$) requires this
+list to be a complete Chebyshev system. In our variables, each nontrivial
+combination of its first $j$ members must have at most $j-1$ distinct
+isolated zeros on $(0,1)$. For $N\ge4$ the ordered basis $(1,u,u^2,f)$
+of \eqref{eq:finite} with the interpolating polynomial from Lemma~\ref{lem:interpolate}
+fails this test at $j=3$. We adjust the interpolation for the actual
+return and exclude closed solutions escaping every compact subset
+of the unperturbed domain.
+
+\subsection{Infinite sets of closed initial values}
+For a fixed equation, the return is analytic on an open interval.
+If it is the identity near zero we call the equation a \emph{center}.
+Otherwise the fixed points form a discrete, hence at most countable,
+set. The infinite families of \cite[Theorem~6.1]{FRY} concern complex
+solutions continued along paths which may vary with the solution.
+Here each closed solution traverses the same real interval.
+
+At a fixed point $r$ of order $k$ we call the sign of the coefficient
+of $(s-r)^k$ in $\Pi(s)-s$ the \emph{leading sign}. For each choice
+of orders and signs along two infinite sequences we construct one
+smooth equation.
+
+\begin{mainthm}\label{thm:infinite}
+Fix $T>0$ and an integer $M\ge2$. For each $\theta=\pm1$ let
+$k_{\theta,n}\ge1$ be integers and $s_{\theta,n}\in\{-1,1\}$,
+$n\ge1$. There are smooth $f,A,B$ on $[0,T]$ with
+$(1,t,t^2,f)$ ECT there and $A,B$ in its span such that
+$\cD$ is bounded and $m(0)=M$. On each side $\sgn r=\theta$ there
+is a sequence of limit cycles of orders $k_{\theta,n}$ and leading
+signs $s_{\theta,n}$ whose initial values tend monotonically to the
+corresponding endpoint of $\cD$.
+\end{mainthm}
+
+Theorem~\ref{thm:infinite} prescribes subsequences. One equation
+can have infinitely many cycles of each order on both sides of zero.
+Other cycles may intervene. Between two simple positive fixed points
+with the same leading sign, $\Pi-\id$ must vanish again by continuity.
+
+In a different smooth equation we obtain a complete list tending to
+infinity, with prescribed orders and strict lower bounds on positions.
+
+\begin{mainthm}\label{thm:halfopen}
+Given $T>0$, integers $k_n\ge1$ and numbers $L_n>0$ for $n\ge1$,
+there are $f,A,B$ smooth on $[0,T]$ and real analytic on $[0,T)$
+with $(1,t,t^2,f)$ ECT on $[0,T]$ and $A,B$ in its span such that
+$\cD=\R$ and $m(0)=2$. The nonzero closed initial values are
+exactly a strictly increasing sequence $r_n\to+\infty$ with
+\[
+ r_n>L_n,\qquad m(r_n)=k_n,\qquad
+ \text{leading sign at }r_n=(-1)^{k_1+\cdots+k_n}.
+\]
+Both coefficients are strictly increasing with distinct simple
+interior zeros, $A$ is affine, and $W$ has just one zero, simple
+and interior.
+\end{mainthm}
+
+In both infinite constructions we match two solutions at an interior
+time. For Theorem~\ref{thm:infinite} we vary the equation near that
+time, where a solution can escape to infinity. Different powers of
+the reciprocal amplitude distinguish the two signs.
+For Theorem~\ref{thm:halfopen} we vary the equation near $T$.
+The function $H$ in \eqref{eq:onecontact} is the sum of a monomial
+and an integral with a square-root kernel. By counting its zeros we
+control the sign between successive contacts while preserving the
+earlier multiplicities.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:returns} relates multiplicities to the two ways
+of matching solutions. Section~\ref{sec:prescribe} proves
+Theorem~\ref{thm:finite} by interpolation and estimates at both ends
+of the return domain. In Section~\ref{sec:infinite} we prove
+Theorem~\ref{thm:infinite} by varying the two maps from the interior
+time to the endpoints. For Theorem~\ref{thm:halfopen},
+Section~\ref{sec:analytic} constructs a polynomial equation with
+high order contact at infinity. Section~\ref{sec:exhaustion} splits
+off one finite contact at a time.
+
+\noindent\textbf{Conventions and notation.}
+All spans are real. Smooth means $C^\infty$. A jet through order $j$
+includes the value and all derivatives through order $j$.
+We write $[z^j]F$ for a Taylor coefficient. We use increasing affine
+changes of time, multiplying both coefficients by the derivative
+of the old time with respect to the new one.

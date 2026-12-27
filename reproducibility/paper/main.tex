@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\DeclareMicrotypeSet{latintext}{encoding={T1},family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{latintext}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{contintegraldisplay}{222E}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{hatwide}{005E}
+  \pdfglyphtounicode{tildewide}{007E}
+\fi
+\hypersetup{hidelinks,bookmarksdepth=2,pdfauthor={Haibo Lu},
+  pdftitle={Limit cycles of Abel equations in Chebyshev spaces of dimension four and higher}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Abel equations in Chebyshev spaces]{Limit cycles of Abel
+equations in Chebyshev spaces of dimension four and higher}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\date{}
+\subjclass[2020]{Primary 34C07, 34C25}
+\keywords{Abel equation, limit cycle, extended Chebyshev system,
+return map, multiplicity}
+\input{introduction}
+\input{return}
+\input{finite}
+\input{outward}
+\input{inward}
+\input{exhaustion}
+
+\section*{Acknowledgment of AI assistance}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in
+developing and checking mathematical arguments, searching the
+literature, preparing and revising the manuscript, and preparing and
+running reproducible computational materials. The mathematical
+conclusions are based on the arguments presented in the paper. The
+author takes responsibility for the manuscript.
+
+\input{references}
+\end{document}

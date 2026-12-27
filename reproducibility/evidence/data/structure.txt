@@ -1,0 +1,9 @@
+Both Lagrange formulas and signed relation through order 18: Q(sqrt(2)).
+Escape moment rows of both signs: 37 exponents, one repetition.
+Rodrigues polynomial: 2^m times coefficients in ascending order
+-4583103525 181490899590 -2489018051520 16777825384320 -64060787831040 147832587302400 -210250790830080 180214963568640 -85364982743040 17163329863680
+L(1)..L(x^8) vanish, L(x^9) / pi = 6891885/2048
+L(x^(-3/2))/L(x^(-1/2)) = 418/41 > 10
+Exact word integrals by two methods: 340 on rates 11 2 5 3
+Exact word integrals by two methods: 1092 on rates 2 3 7
+Return coefficients c_2..c_7 (race = direct ODE) 2 4 2393/300 126402791/7779200 199611880619/5912192000 920673444863771/12886731000000

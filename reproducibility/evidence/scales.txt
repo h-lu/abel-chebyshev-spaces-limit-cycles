@@ -1,0 +1,7 @@
+Section 4: positive Z, both signs, w = rho omega, four interpolation locations
+Original right jet: M = 3, 4, 7, 13, factors rho^(M-1) and rho^M
+For m > 1 and 0 <= ell <= floor(m/3), norm exponent > 2/3
+Section 6.2: 45 (N,j) pairs including j=0 and N-j=1, 351 grid nodes
+225 exact mean and variance checks, 39 strict midpoint comparisons
+The variance bound is 1/[4(N-j)] for n=N-j. The disc estimate uses N.
+These local checks supplement the proofs in the paper.

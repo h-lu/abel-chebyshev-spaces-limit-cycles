@@ -1,0 +1,397 @@
+\section{An exhaustive sequence of contacts}\label{sec:exhaustion}
+Starting with Lemma~\ref{lem:seed}, we will replace a zero of order
+$2m$ at $h=0$ by one of order $2m+2$ there and a zero of prescribed
+order $k$ at a small $h=\rho$. At the scale $\xi=h/\rho$ the old
+leading term contributes a monomial in $z=\xi^2$. The perturbation
+contributes an integral with kernel $\sqrt{\xi^2+2w}$, the solution
+of $V'=1/V$ starting at $\xi>0$, extended to $\xi=0$ by continuity.
+We count the zeros of their sum $H(z)$ in \eqref{eq:onecontact}
+to exclude extra cycles on this scale.
+
+\subsection{The zeros of the limiting function}
+We choose the density so that $H$ vanishes at one and to order
+at least $m+1$ at zero.
+The zero mean imposed below also reduces the effect of the
+perturbation at earlier contacts.
+
+\begin{lemma}\label{lem:onecontact}
+Let $m,k\ge1$ be integers and let $b,c$ be nonzero real numbers.
+There is a mean-zero $p_*\in C^\infty_c(1,2)$ such that
+\begin{equation}\label{eq:onecontact}
+ H(z)=bz^m+c\int_1^2 p_*(w)\sqrt{z+2w}\dd w
+\end{equation}
+has exactly two zeros on $[0,\infty)$, of order $m+1$ at zero and
+$k$ at one. On replacing $p_*$ in \eqref{eq:onecontact} by a variable $p$,
+consider the Taylor coefficients through degrees $m,k$ at zero
+and one, respectively. Their differential is an isomorphism on
+some finite-dimensional space of mean-zero test functions
+containing $p_*$.
+\end{lemma}
+
+\begin{proof}
+Write $I(z)=\int_1^2 p_*(w)\sqrt{z+2w}\dd w$. The condition
+$H(1)=0$ requires $I(1)=-b/c\ne0$, and cancellation at zero
+requires $I(z)=-(b/c)z^m+O(z^{m+1})$. We interpolate the coefficients
+of $H$ and count its zeros by two successive Laplace transforms.
+
+\noindent\textbf{Step 1. Interpolation.}
+The mean and the coefficients to be set to zero give, up to nonzero
+factors, the functions
+\begin{equation}\label{eq:sqrtrows}
+ 1,\qquad w^{1/2-j}\ (0\le j\le m),\qquad
+ (1+2w)^{1/2-j}\ (0\le j<k).
+\end{equation}
+They are independent even if we include $j=k$ in the last group.
+A relation extends to $w>0$. The half-integer powers of $w$ cannot
+give a function analytic at zero unless all their coefficients
+vanish. The other powers are independent by their distinct
+exponents in $1+2w$.
+
+Choose $m+k+2$ distinct points in $(1,2)$ at which the evaluation
+matrix for \eqref{eq:sqrtrows} is invertible. Such evaluations
+span the dual by independence. Replacing them by integration against
+nonnegative smooth bumps of mass one in small disjoint neighborhoods
+preserves invertibility. The unique combination $p_*$ of the bumps
+satisfying the conditions is nonzero since $b\ne0$. It has at most
+$m+k+1$ sign changes. Restricted to the mean-zero subspace the
+remaining rows give an isomorphism. Independence with the extra
+row permits us to add one mean-zero direction to control the
+coefficient of degree $k$ at one.
+
+\noindent\textbf{Step 2. Counting zeros.}
+Let $f$ be a nonzero integrable real density on the positive half-line
+with exponential decay and at most $l$ sign changes. Its Laplace
+transform $\mathcal L f(z)=\int_0^\infty e^{-zs}f(s)\dd s$ has at
+most $l$ zeros on $[0,\infty)$ with multiplicity. This is immediate
+for a density of one sign. Otherwise take $a$ between consecutive
+sign intervals. Since
+\[
+ \frac{\dd}{\dd z}\big(e^{az}\mathcal L f(z)\big)
+ =e^{az}\mathcal L\big((a-s)f(s)\big)(z)
+\]
+and $(a-s)f(s)$ has one fewer sign change, the assertion follows
+by induction and Rolle's theorem.
+
+Since $\int_0^\infty(1-e^{-s})s^{-3/2}\dd s=2\sqrt\pi$ and
+$\int_1^2 p_*\dd w=0$, we have
+\[
+ H(z)=bz^m+\int_0^\infty e^{-zs}F(s)\dd s,\qquad
+ F(s)=-\frac{c}{2\sqrt\pi\,s^{3/2}}\int_1^2 p_*(w)e^{-2ws}\dd w .
+\]
+The inner transform has a zero at zero. Thus $F=O(s^{-1/2})$
+there, and $F$ has at most $m+k$ zeros on $(0,\infty)$ by the
+sign-change bound. It decays exponentially at infinity. Its moments
+of orders $0,\ldots,m-1$ vanish by the conditions on $H$.
+
+For $1\le j\le m$ the $j$-fold primitive $F_j$ from zero satisfies
+\[
+ F_j(s)=\int_0^s\frac{(s-t)^{j-1}}{(j-1)!}F(t)\dd t
+       =-\int_s^\infty\frac{(s-t)^{j-1}}{(j-1)!}F(t)\dd t .
+\]
+Thus $F_j$ vanishes at zero and decays exponentially at infinity.
+Each integration reduces the upper bound on interior zeros by one.
+Indeed, if we select interior zeros of $F_j$ of total order $l$,
+Rolle's theorem starting at zero gives at least $l$ zeros of
+$F_j'$ up to the last selected zero, including repeated zeros.
+There is another extremum afterwards because $F_j$ tends to zero.
+For $l=0$ this last argument applies on the whole half-line. The primitive cannot be identically zero
+on a tail by analyticity on $(0,\infty)$ and $F\ne0$.
+Consequently $F_m$ has at most $k$ interior zeros.
+
+Now integration by parts gives
+\[
+ H(z)/z^m=b+\int_0^\infty e^{-zs}F_m(s)\dd s \qquad(z>0)
+\]
+with analytic extension across zero. Its derivative is the transform
+of $-sF_m$, hence has at most $k$ zeros with multiplicity on
+$[0,\infty)$. The prescribed zeros of the quotient at zero and one
+therefore exhaust the bound $k+1$ from Rolle's theorem.
+\end{proof}
+
+\subsection{An exact polynomial perturbation}
+We construct a polynomial perturbation for which the scaled
+difference in \eqref{eq:sqrtlimit} tends to $H(\xi^2)$ with $H$
+as in \eqref{eq:onecontact}. At each small scale $\rho>0$ we match
+the finite lists of coefficients in \eqref{eq:joint} exactly.
+For distinct earlier zeros $h_j>0$ of orders $k_j$, let
+$\mathcal J(B)$ be the list of Taylor
+coefficients of $D_+$ at the $h_j$ through degrees $k_j$, including
+the leading nonzero coefficients. We allow the list to be empty.
+The old solutions stay away from $y=0$, so these functionals and
+their differentials depend continuously on $B$ in the uniform norm.
+
+\begin{lemma}\label{lem:analyticstep}
+Let $B$ be polynomial with $\|B\|_\infty<1/4$ satisfying
+\eqref{eq:agree} for $m\ge9$. Suppose $D_+$ has order $2m$ at
+zero, its only zeros on $(0,+\infty]$ are the finitely many
+$h_j$ of orders $k_j$, and $\mathcal J'(B)$ is onto on polynomial
+variations.
+
+For each $k\ge1$ and all sufficiently small $\rho>0$ there is
+a polynomial change of $B$ preserving $\mathcal J$ and giving
+\eqref{eq:agree} with $m+1$. The new difference has order $2m+2$
+at zero and exactly one additional zero on $(0,+\infty]$, of order
+$k$ at $\rho$. The differential for the enlarged list, including
+$\rho$ through degree $k$, remains onto. The change tends to zero
+in $C^{\lfloor m/2\rfloor}[-1,1]$ and uniformly on the complex disc
+$|(1+u)/2|\le1-\sqrt\rho$.
+\end{lemma}
+
+\begin{proof}
+We first solve the interpolation problem with a smooth change near
+$u=1$ and a polynomial correction at the old points. We then
+approximate at fixed $\rho$, solve the equations again with
+polynomials and exclude other zeros on three ranges of $h$.
+
+\noindent\textbf{Step 1. Variations at the endpoint and the old points.}
+Let $l$ be the length of $\mathcal J$. We choose a linear family
+of polynomials $P_v$, $v\in\R^l$, whose jets through degree $m$
+vanish at both endpoints and for which
+$v\mapsto\mathcal J'(B)P_v$ is invertible.
+Indeed, start with independent images by surjectivity. The rows
+are integrals against bounded kernels, smooth on each half, by
+variation of constants in \eqref{eq:inward} and differentiation at
+$h_j>0$. We can cut off the directions near both endpoints with
+arbitrarily small changes in their images. We then divide by
+$(1-u^2)^{m+1}$, approximate uniformly by polynomials and restore
+this factor.
+
+Let $d=[t^m](g_R-g_L)$ and let $\chi$ be a smooth cutoff equal
+to one near zero and zero for arguments at least one. In addition
+to $\rho^{2m+1}P_v$ on the whole interval, add on the right only
+in $t=1-u$ the function
+\begin{equation}\label{eq:localend}
+ \rho^{2m-3}p(t/\rho^2)-d t^m\chi(t/\rho^2),\qquad
+ p\in C^\infty_c(1,2),\qquad\int_1^2 p(w)\dd w=0 .
+\end{equation}
+This cancels the degree-$m$ mismatch in \eqref{eq:agree}. We use
+bounded parameters in any fixed finite-dimensional family of $p$
+and $v$. All the following limits include first derivatives in
+these parameters.
+
+\noindent\textbf{Step 2. The limit near the new zero.}
+Set $b=[h^{2m}]D_+\ne0$ and use a tilde for the change by
+$\rho^{2m+1}P_v$ alone. For the full smooth change we claim
+\begin{equation}\label{eq:sqrtlimit}
+ \frac{D_+^{\rm new}(\rho\xi)}{\rho^{2m}}
+ \longrightarrow b\xi^{2m}
+   +E_{R,+}'(0)\int_1^2 p(w)\sqrt{\xi^2+2w}\dd w
+\end{equation}
+on bounded intervals of $\xi\ge0$, with any fixed number of
+derivatives. The unperturbed term follows by Taylor expansion.
+The polynomial correction contributes $O(\rho^{2m+1})$ before
+division by smooth dependence in \eqref{eq:invert}--\eqref{eq:intercept}.
+
+For the local term use $t=\rho^2 w$, $y=\rho V$ up to $w=2$.
+The positive right branch satisfies
+\[
+ \frac{\dd V}{\dd w}=\frac{1-\rho^2w}{V}+
+ \rho\widetilde g_R(\rho^2 w)
+ +\alpha p(w)-d\beta w^m\chi(w),\qquad V(0)=\xi ,
+\]
+where $\alpha=\rho^{2m-2}$ and $\beta=\rho^{2m+1}$. Treat
+$\alpha,\beta$ temporarily as independent small parameters.
+At $\rho=\alpha=\beta=0$ we have $V=\sqrt{\xi^2+2w}$.
+The terminal value $V(2)$ depends smoothly on all the variables
+even at $\xi=0$, by first using $V$ as independent variable as in
+\eqref{eq:invert}. Differentiating $(V^2/2)'$ gives
+\[
+ \left.\partial_\alpha(V(2)^2/2)\right|_{\rho=\alpha=\beta=0}
+   =\int_1^2 p(w)\sqrt{\xi^2+2w}\dd w .
+\]
+
+For the remaining passage we use the polynomial base with the
+global correction. Solving \eqref{eq:invert} backwards from
+$(t,y)=(2\rho^2,\rho V(2))$ for this base gives the intercept
+\[
+ z=\rho^2(V(2)^2/2-2)+O(\rho^3)
+\]
+with smooth remainder in $\rho,V(2)$ and the parameters. Indeed,
+the inverse right side is $y(1+O(\rho))$ on this segment.
+Subtracting the intercept for $\alpha=\beta=0$ therefore multiplies
+the variation of $V(2)^2/2$ by $\rho^2$, up to
+$O(\rho^3(|\alpha|+|\beta|))$. The derivative of the terminal map
+$\widetilde E_{R,+}$ there tends to $E_{R,+}'(0)$. Since
+$\rho^2\alpha=\rho^{2m}$ and $\beta=o(\alpha)$, the smooth
+expansions give \eqref{eq:sqrtlimit}, including its derivative
+assertions.
+
+\noindent\textbf{Step 3. Simultaneous interpolation.}
+Take $c=E_{R,+}'(0)>0$ and fix $p_*$ and $H$ from
+Lemma~\ref{lem:onecontact}. For $S(\xi)=\rho^{-2m}D_+^{\rm new}(\rho\xi)$
+the limit in \eqref{eq:sqrtlimit} depends on $p$ and equals $H(\xi^2)$
+at $p=p_*$.
+
+For sufficiently small $\rho>0$ we vary $p$ in the space of
+Lemma~\ref{lem:onecontact} and $v$ in $\R^l$, keeping $H$ fixed.
+We solve the finite system
+\begin{equation*}\tag{\theequation a}\label{eq:joint}
+ \begin{aligned}
+ [\xi^{2j}]S&=0 &&(0\le j\le m),\\
+ [z^j]S(1+z)&=[z^j]H((1+z)^2) &&(0\le j\le k),\\
+ \rho^{-2m-1}\big(\mathcal J(B^{\rm new})-\mathcal J(B)\big)&=0 .
+ \end{aligned}
+\end{equation*}
+The only nonzero target is
+$[z^k]H((1+z)^2)=2^k H^{(k)}(1)/k!$.
+At zero the even coefficients of the limit are the coefficients
+in $\xi^2$. At one the change of variable $z\mapsto2z+z^2$ acts
+triangularly with diagonal $2^j$. Thus the limiting differential
+in $p$ for these two lists is invertible by Lemma~\ref{lem:onecontact}.
+
+For each entry of $\mathcal J$, its variation on the right has a smooth
+kernel $W_0(t)$ near zero. By the zero mean in \eqref{eq:localend},
+\[
+ \rho^{2m-1}\int_1^2 p(w)W_0(\rho^2w)\dd w
+ =\rho^{2m+1}W_0'(0)\int_1^2 wp(w)\dd w+O(\rho^{2m+3}).
+\]
+The cutoff contributes $O(\rho^{2m+2})$. The quadratic remainder
+in the uniform norm is $O(\rho^{4m-6})$ by analytic dependence
+near each $h_j>0$, also after a first parameter derivative.
+Thus the scaled change in $\mathcal J$ tends to
+$\mathcal J'(B)P_v+\Lambda(p)$ for a linear map $\Lambda$.
+
+For $X=(p,v)$ let $\mathcal F_\rho(X)$ be the residual vector in
+\eqref{eq:joint} (left minus right). Its limit $\mathcal F_0$ is affine
+with invertible block triangular derivative $L$. Its zero $X_0$
+has first component $p_*$. On a small closed ball about $X_0$,
+convergence is $C^1$. Thus
+$X\mapsto X-L^{-1}\mathcal F_\rho(X)$ has derivative tending
+uniformly to zero and takes $X_0$ to $X_0+o(1)$. For small $\rho$
+it contracts the ball into itself. The solution $X_\rho$ tends to
+$X_0$ and $D\mathcal F_\rho(X_\rho)$ is invertible.
+
+\noindent\textbf{Step 4. Polynomial approximation at fixed scale.}
+Put $z=(1+u)/2$. The terms in \eqref{eq:localend} are supported
+where $1-\rho^2\le z\le1$. For fixed small $\rho$ we can approximate
+each such smooth function $f$ by real polynomials in any fixed
+$C^a[0,1]$ norm, preserving the endpoint jets through degree $m$,
+with the polynomials arbitrarily small on $|z|\le1-\sqrt\rho$.
+
+For $N>a$ and $1\le j\le a$ the $j$th derivative of the Bernstein
+polynomial of degree $N$ is a Bernstein sum of degree $n=N-j$ with
+entries $\frac{N!}{n!}\Delta_{1/N}^j f(i/N)$ for $0\le i\le n$.
+The forward difference satisfies
+\[
+ \Delta_{1/N}^j f(i/N)=\int_{[0,1/N]^j}
+ f^{(j)}(i/N+t_1+\cdots+t_j)\dd t_1\cdots\dd t_j .
+\]
+Since $N!/n!\sim N^j$ and $|i/N+t_1+\cdots+t_j-i/n|\le j/N$, the entries
+are $f^{(j)}(i/n)+o(1)$ uniformly in $i$. Under the Bernstein weights
+of degree $n$ at $z\in[0,1]$, $i/n$ has mean $z$ and variance
+$z(1-z)/n\le1/(4n)=1/[4(N-j)]$. Uniform continuity of $f^{(j)}$
+for $0\le j\le a$ gives $C^a$ convergence.
+
+On the disc we have $|1-z|\le2$. In the original polynomial only indices
+$N-r$ with $r\le N\rho^2$ contribute. Since
+\[
+ \sum_{r\le N\rho^2}\binom Nr 2^r
+ \le(\rho^2)^{-N\rho^2}(1+2\rho^2)^N,
+\]
+the modulus is at most $\|f\|_\infty b_\rho^N$ with
+\[
+ b_\rho=(1-\sqrt\rho)^{1-\rho^2}(\rho^2)^{-\rho^2}(1+2\rho^2)<1 .
+\]
+Here $\log b_\rho\sim-\sqrt\rho$. For $a\ge m$ the Hermite
+interpolation polynomial correcting both endpoint jets tends to
+zero on the interval and on the disc, as its degree is bounded.
+
+We apply the approximation to a basis of the functions $p$ in
+\eqref{eq:localend} after scaling and to the fixed cutoff term.
+At fixed $\rho$ and sufficiently large $a$, the polynomial
+approximations give residuals in \eqref{eq:joint} converging to
+$\mathcal F_\rho$ in $C^1$ near $X_\rho$ by
+\eqref{eq:invert}--\eqref{eq:intercept} and the variational equations.
+By contraction we again solve \eqref{eq:joint} exactly, arbitrarily
+close to $X_\rho$, with invertible differential. Projecting onto
+the enlarged list and undoing the
+scalings gives surjectivity on polynomial variations. The endpoint
+jets retain \eqref{eq:agree} with $m+1$.
+
+For $j\le\lfloor m/2\rfloor$ the smooth terms in \eqref{eq:localend}
+have $C^j$ norms $O_j(\rho^{2m-3-2j})$, which tend to zero. We can
+take the approximation errors and the disc norms of these polynomials
+below $\rho^{2m+1}$. The fixed polynomial directions $P_v$ have
+the prefactor $\rho^{2m+1}$. This proves both smallness assertions.
+
+\noindent\textbf{Step 5. Exclusion on the full half-line.}
+Fix a large $M$. On $0\le h\le M\rho$ use the variable $\xi=h/\rho$.
+For the polynomial perturbations, $S$ converges to $H(\xi^2)$ in
+$C^{\max(2m+2,k)}[0,M]$, since at each fixed $\rho$ we may make
+the approximation errors in these scaled norms arbitrarily small.
+By \eqref{eq:joint}, $S$ has order $k$ at one. At zero the even
+conditions in \eqref{eq:joint} and \eqref{eq:agree}--\eqref{eq:evens}
+with $m+1$ give order at least $2m+2$. By Lemma~\ref{lem:onecontact},
+$H(\xi^2)$ has exactly these two zeros, of orders $2m+2$ at zero
+and $k$ at one. Taylor's formula near them and compactness off
+their neighborhoods give the same conclusion for $S$ at small $\rho$.
+
+Choose $h_*>0$ small enough that $|D_+(h)|\ge |b|h^{2m}/2$
+for $0<h\le h_*$. On $M\rho\le h\le h_*$ we claim that
+\begin{equation}\label{eq:middlegap}
+ |D_+^{\rm new}(h)-D_+(h)|
+ \le C\big(\rho^{2m-1}(h+\rho)+\rho^{2m+1}\big)
+\end{equation}
+with $C$ independent of $M$. The parameters stay in the fixed ball
+of Step~3. Along the segment between the old and new coefficients
+the variation kernel of the positive branch on either half is
+\[
+ \exp\left(-\int_t^1 a/y^2\dd w\right)
+ =\frac{y(t)}{y(1)}\exp\left(\int_t^1 g_j/y\dd w\right)
+ \le C_1(h+\sqrt t).
+\]
+Indeed, integrating $(\log y)'$ gives the equality. The barriers
+for \eqref{eq:inward} bound $\int_0^1 1/y\dd w$ uniformly, bound
+$y(1)$ from below and give $y(t)\le h+C_2\sqrt t$. On the support
+of \eqref{eq:localend} we have $\sqrt t\le\sqrt2\,\rho$, and the
+local terms have $L^1$ norm $O(\rho^{2m-1})$. The global change
+and approximation errors contribute $O(\rho^{2m+1})$, proving
+\eqref{eq:middlegap}. After division by $h^{2m}$ the right side is
+at most $C(M^{1-2m}+M^{-2m}+\rho M^{-2m})$. We can first choose
+$M$ large and then $\rho$ small to exclude zeros here.
+
+On $[h_*,+\infty]$ we have uniform convergence, convergence of all
+required derivatives near the old zeros and exact preservation of
+their jets. Taylor's formula there and compactness elsewhere exclude
+further zeros.
+\end{proof}
+
+\subsection{Exhaustion in the smooth limit}
+At each stage the complete list is known. To retain exhaustion
+in the limit we control the tail on a growing sequence of compact
+sets in the reciprocal variable, including $h=+\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:halfopen}]
+Start with Lemma~\ref{lem:seed}. At stage $n\ge1$ apply
+Lemma~\ref{lem:analyticstep} with $m=8+n$, $k=k_n$, choosing
+$h_n=\rho<1/L_n$ and also $h_n<h_{n-1}/2$ for $n>1$. Require
+both norms of the change in that lemma to be at most $\delta 2^{-n}$
+for fixed small $\delta>0$. The polynomials converge in every
+$C^j[-1,1]$ and locally uniformly in $|(1+u)/2|<1$.
+Thus their limit $B$ is smooth on $[-1,1]$ and real analytic on
+$[-1,1)$. By smallness in $C^3$ we retain the strict inequalities
+on the coefficients in Lemma~\ref{lem:seed}, the single simple zero
+of $uB'-B$ and, by \eqref{eq:uniformD}, $D_-<0$ on the compactified
+half-line. The equality $D_+(0)=0$ and all prescribed jets pass to
+the limit.
+
+After each stage $n$ choose a tolerance $\tau_n>0$ in the $C^1$
+norm of $B$ within which preservation of the prescribed jets
+excludes further zeros on $[h_n/2,+\infty]$. Such a tolerance exists
+by the compactness and Taylor argument in Step~5 of
+Lemma~\ref{lem:analyticstep}. At each stage $j>n$ require also that
+the $C^1$ change be smaller than $2^{n-j-1}\tau_n$ for every $n<j$.
+There are finitely many requirements at any stage, and the sum for
+each $n$ is at most $\tau_n/2$. These intervals exhaust
+$(0,+\infty]$.
+
+By \eqref{eq:alldomain} and \eqref{eq:inmatch} the return is defined
+on $\R$, $m(0)=2$, and the nonzero fixed points are precisely
+$r_n=1/h_n$ of orders $k_n$. The displacement is positive just
+to the right of zero by \eqref{eq:inwardends}. Its sign immediately
+to the right of $r_n$ is the leading sign there, hence
+$(-1)^{k_1+\cdots+k_n}$. Since $B'''>0$, $(1,u,u^2,B)$ is ECT on
+the closed interval by Rolle's theorem. The function $A=u$ has
+a simple zero at zero, distinct from that of $B$, and $W=uB'-B$.
+An affine time change completes the proof.
+\end{proof}

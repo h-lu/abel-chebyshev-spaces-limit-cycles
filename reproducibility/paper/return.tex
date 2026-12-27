@@ -1,0 +1,96 @@
+\section{The real return and matching at an interior time}\label{sec:returns}
+The finite prescription requires control up to the ends of $\cD$.
+For the infinite prescriptions the ends themselves determine where
+the cycles accumulate. We first record the properties of the return
+needed in both settings.
+
+\begin{proposition}\label{prop:return}
+For \eqref{eq:abel} with continuous $A,B$ the domain $\cD$ is an
+open interval containing zero. On $\cD$ the return is real analytic, $\Pi'>0$ and
+\begin{equation}\label{eq:reduced}
+ \Pi(r)-r=r\Pi(r)G(r),\qquad
+ G(r)=\int_0^T \big(B(t)+A(t)x(t,r)\big)\dd t.
+\end{equation}
+Either $\Pi=\id$ throughout $\cD$, or every fixed point is isolated.
+In the latter case $m(0)=2+\ord_0 G$, $m(r)=\ord_r G$ at nonzero
+fixed points, and accumulation is possible only at the ends of $\cD$.
+\end{proposition}
+
+\begin{proof}
+Continuous dependence gives openness. By uniqueness, solutions
+with intermediate initial values stay between any two solutions
+defined on $[0,T]$ and thus exist throughout that interval. In
+particular $x(t,r)$ retains the sign of $r$.
+At a finite endpoint of $\cD$ the maximum of $|x(t,r)|$ tends to
+infinity. A bounded subsequence would have uniformly bounded
+derivatives and yield a solution at the endpoint by compactness.
+
+Along each real solution we can cover $[0,T]$ by finitely many short
+intervals on which complex Picard iteration converges uniformly for
+nearby initial values. The iterates are holomorphic in those data.
+This proves real analyticity, also jointly in parameters on which
+the coefficients depend analytically in the uniform norm. The
+variational equation gives
+\[
+ \Pi'(r)=\exp\int_0^T(3Ax^2+2Bx)\dd t.
+\]
+For $r\ne0$ we integrate $(1/x)'=-Ax-B$ to obtain
+\eqref{eq:reduced}, which extends to zero. Now $\Pi'(0)=1$,
+so $r\Pi(r)$ has order two at zero. The remaining assertions
+follow from the identity theorem.
+\end{proof}
+
+In particular $G(0)=\int_0^T B\dd t$. If $A,B$ are dependent,
+write $x'=p(t)F(x)$ with $F(x)=a_3x^3+a_2x^2$. Outside the
+equilibria, $\int_r^{x(t,r)}\dd s/F(s)=\int_0^t p(\tau)\dd\tau$.
+Thus either the return is the identity or only equilibria close.
+To obtain more than one nonzero cycle we need independent
+coefficients.
+
+\subsection{Outward and inward integration}
+We now give two ways of comparing solution arcs without continuing
+them through a singularity. In time $-1\le u\le c$ with $c>0$,
+fix a sign $\theta=\pm1$ and put $v=1/|x|$. Then
+\[
+ x=\theta/v,\qquad \frac{\dd v}{\dd u}=-\frac{A(u)}v-\theta B(u).
+\]
+Let $Y_L$ and $Y_R$ be the maps taking the starting value of $v$
+to its terminal value on $[-1,0]$ and $[0,c]$, respectively.
+We suppress $\theta$ in the notation. Figure~\ref{fig:matching} shows the data for each
+choice of direction. The solid arrows follow increasing $u$ and the
+dashed arrows decreasing $u$.
+\begin{figure}[htbp]
+\centering
+\input{../figures/matching}%
+\caption{Reciprocal amplitudes for the two matching conditions.}
+\label{fig:matching}
+\end{figure}
+
+In each application the arcs stay positive, the maps are smooth
+on $(0,\infty)$, $Y_j'>0$ and $Y_j(+\infty)=+\infty$ for $j=L,R$.
+Write $Y_j(0)$ for the right limit. Two positive arcs agreeing at
+$u=0$ join to a solution by uniqueness. In either direction we
+detect closure by the difference $D(h)=Y_R(h)-Y_L(h)$.
+
+\noindent\textbf{Outward integration.}
+Starting at $u=0$ with $v=h$ gives
+\begin{equation}\label{eq:outmatch}
+ \Pi\big(\theta/Y_L(h)\big)=\theta/Y_R(h),\qquad h>0 .
+\end{equation}
+Every solution of sign $\theta$ on the full interval arises this
+way by restriction to $u=0$. The initial values range over $0<\theta r<1/Y_L(0)$, with
+$1/0=+\infty$ here. The displacement in \eqref{eq:outmatch} is
+$-\theta D(h)/(Y_L(h)Y_R(h))$. The change $h\mapsto r$ has derivative
+of sign $-\theta$, so the order of each zero is preserved.
+
+\noindent\textbf{Inward integration.}
+If $Y_L(0)\ge Y_R(0)$, every $h>0$ gives a unique $k>0$ with
+$Y_R(k)=Y_L(h)$. We obtain
+\begin{equation}\label{eq:inmatch}
+ D(h)=Y_R(h)-Y_R(k),\qquad
+ \Pi(\theta/h)-\theta/h=\theta/k-\theta/h=\theta\frac{h-k}{hk}.
+\end{equation}
+Since $Y_R'>0$, the quotient $D(h)/(h-k)$ extends smoothly and
+positively across each contact $h=k$. The displacement and $D$ thus have the same order. On the positive
+branch their leading signs in $r$ and $h$ differ by the factor
+$(-1)^j$ at a zero of order $j$.

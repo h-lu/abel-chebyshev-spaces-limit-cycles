@@ -1,0 +1,7 @@
+**/.work/
+**/build/
+**/__pycache__/
+*.aux
+*.out
+*.log
+*.synctex.gz

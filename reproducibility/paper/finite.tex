@@ -1,0 +1,279 @@
+\section{A polynomial with prescribed closed initial values}\label{sec:prescribe}
+We prove Theorem~\ref{thm:finite} by starting with a center and
+prescribing the zeros of its first variation. On $[-1,1]$ the
+equation $x'=u x^2$ has the solutions
+\begin{equation}\label{eq:base}
+ x(u,r)=\frac r{1+rs(u)},\qquad s(u)=\frac{1-u^2}{2},\qquad r>-2.
+\end{equation}
+We may assume all the $r_i$ lie in $(-2,\infty)$. Indeed, we can
+first realize $\gamma r_i$ for small $\gamma>0$ and then divide $x$
+by $\gamma$. This multiplies $A,B$ by $\gamma^2,\gamma$,
+respectively, and preserves all orders.
+
+\subsection{Interpolation with a positive remainder}
+Let $\mu$ be the image of Lebesgue measure on $[-1,1]$ under
+$u\mapsto s(u)$. Its support is $[0,1/2]$. Integrating
+\eqref{eq:base} against an even polynomial leads to the function
+\begin{equation}\label{eq:cauchy}
+ F(r)=2\beta+c\int_0^{1/2}\frac{r\,p(s)}{1+rs}\dd\mu(s),
+ \qquad c>0,\quad r>-2 .
+\end{equation}
+We need both a nonsingular interpolation system and a formula that
+excludes excess multiplicity. A node occurring $j$ times requires
+vanishing through derivative order $j-1$.
+
+\begin{lemma}\label{lem:interpolate}
+Given $N\ge1$ nodes $\xi_1,\ldots,\xi_N$ in $(-2,\infty)$,
+possibly repeated, there is a unique monic polynomial $p$ of degree
+$N-1$ and a unique $\beta\in\R$ for which $F$ vanishes at the
+nodes. The derivative of the jet conditions in $\beta$ and the
+lower coefficients of $p$ is invertible. The roots of $p$ are
+simple and in $(0,1/2)$. With $D(s)=\prod_{i=1}^N(1+\xi_i s)$,
+\begin{equation}\label{eq:product}
+ F(r)= c(-1)^{N-1}\prod_{i=1}^N(r-\xi_i)
+ \frac{\displaystyle\int_0^{1/2}
+       \frac{p(s)^2}{(1+rs)D(s)}\dd\mu(s)}
+      {\displaystyle\prod_{p(v)=0}(1+rv)} .
+\end{equation}
+In particular the prescribed zeros exhaust the zeros of $F$ with
+multiplicity.
+\end{lemma}
+
+\begin{proof}
+The divided difference of order $j\ge1$ of $r/(1+rs)$ on the first
+$j+1$ nodes is $(-s)^{j-1}/\prod_{i=1}^{j+1}(1+\xi_i s)$, by
+subtraction and continuity at coincident nodes. By Newton
+interpolation the jet conditions are equivalent to vanishing of
+the initial divided differences of $F$ of orders $0,\ldots,N-1$.
+Over the common denominator $D(s)$ the numerators for positive orders
+are
+\[
+ (-s)^{j-1}\prod_{i=j+2}^N(1+\xi_i s),\qquad 1\le j<N .
+\]
+Their distinct orders at zero give a basis in degree at most $N-2$.
+Thus $p$ is the monic orthogonal polynomial for $\dd\mu/D$ in
+degree $N-1$. The Gram matrix is positive definite and the value
+at $\xi_1$ determines $\beta$. This proves invertibility also for
+$N=1$, when $p=1$. If $p$ had fewer than $N-1$ sign changes in
+$(0,1/2)$, multiplying by the product of its interior sign-changing
+linear factors would contradict orthogonality.
+
+Appending $r$ to the nodes and taking the divided difference of
+order $N$ gives, off the nodes,
+\[
+ \frac{F(r)}{\prod_i(r-\xi_i)}
+ =c(-1)^{N-1}\int_0^{1/2}
+      \frac{s^{N-1}p(s)}{(1+rs)D(s)}\dd\mu(s).
+\]
+For $r\ne0$ the polynomial
+$s^{N-1}\prod_{p(v)=0}(1+rv)-p(s)$ vanishes at $s=-1/r$.
+Its quotient by $1+rs$ has degree at most $N-2$ or is zero.
+Integrating that quotient against $p\,\dd\mu/D$ gives zero, which
+yields \eqref{eq:product} by continuity also at $r=0$.
+The integral and all factors in the denominator are positive.
+\end{proof}
+
+\subsection{From the first variation to the return}\label{sec:variation}
+For $N\ge1$ use $m_i$ copies of each $r_i$ and $m_0-2$ copies of zero
+in Lemma~\ref{lem:interpolate}. The resulting $p$ is independent of
+$c$. We fix $c$ small and vary $\beta$ and the lower coefficients
+of $p$ in the family
+\begin{equation}\label{eq:finite}
+ A=\eps f,\qquad B=u+\eps\beta,\qquad
+ f(u)=u^3+u+c\,p(s(u)).
+\end{equation}
+For the solution $x_\eps=x_{\eps,\beta,p}$ with $x_\eps(-1,r)=r$,
+\eqref{eq:reduced} gives
+\begin{equation}\label{eq:actual}
+ \Pi_\eps(r)-r=\eps r\Pi_\eps(r)F_\eps(r),\qquad
+ F_\eps(r)=2\beta+\int_{-1}^1 f(u)x_\eps(u,r)\dd u.
+\end{equation}
+At $\eps=0$ the odd terms cancel by \eqref{eq:base}, so $F_0=F$
+in \eqref{eq:cauchy}. The first variation $r^2 F(r)$ agrees with
+\cite[Lemma~3.2]{HTZ2} for $P_1=\beta$, $Q_1=f$.
+
+For $p$ from Lemma~\ref{lem:interpolate} the even parts of
+$(1,u,u^2,f)$ are $(1,0,u^2,c\,p(s(u)))$. Since $s'(u)=-u$,
+the last has $N-1$ simple zeros on $(0,1)$. For $N\ge4$ this exceeds
+the bound of two in \cite[(H$_2$)]{HTZ2} for the three retained functions.
+For these $N$, subtracting the means of $u^2$ and $f$ as in
+\cite[(5)]{HTZ2} preserves each initial span of the triple, since
+the first function is $1$.
+
+By the proof of Proposition~\ref{prop:return}, $F_\eps$ is jointly
+analytic in $r,\eps,\beta,p$ near the unperturbed data on compact
+subintervals of $(-2,\infty)$. The implicit function theorem and
+Lemma~\ref{lem:interpolate} give analytic choices $p_\eps,\beta_\eps$
+through $p,\beta$ preserving all prescribed jets. Since $p_\eps\to p$,
+the $N-1$ simple roots persist in $(0,1/2)$, so the same violation
+holds for $N\ge4$. Denote the corresponding generator by $f_\eps$
+and its limit by $f_*=u^3+u+c\,p(s(u))$.
+
+At each node $\xi$ of multiplicity $j$,
+$F_\eps(r)/(r-\xi)^j$ is analytic in $(\eps,r)$ and nonzero at
+$(0,\xi)$ by \eqref{eq:product}. Away from these neighborhoods,
+uniform convergence excludes other zeros on compact subintervals.
+We must still exclude closed initial values $r$ leaving every such
+compact interval as $\eps\downarrow0$, possibly with $r\le-2$.
+
+\subsection{Exclusion at the two ends}
+The roots of $p$ lie strictly between $0$ and $1/2$. Consequently,
+for small $c>0$,
+\begin{equation}\label{eq:asym}
+ \begin{gathered}
+ f_*(-1)<0<f_*(1),\qquad f_*(0)=c\,p(1/2)\ne0,\\
+ f_*(-1)+f_*(1)=2c\,p(0)\ne0 .
+ \end{gathered}
+\end{equation}
+The endpoint sum controls large positive amplitudes. For negative
+solutions it is the value at the interior time $u=0$ that matters.
+
+\begin{lemma}\label{lem:boundary}
+If $f_\eps\to f_*$ in $C^1$, \eqref{eq:asym} holds and $\beta_\eps$
+stays bounded, then a single compact subinterval of $(-2,\infty)$
+contains all closed initial values of \eqref{eq:finite} with
+$f=f_\eps$, $\beta=\beta_\eps$ for all sufficiently small $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+Otherwise we can take $\eps\downarrow0$ and closed initial values
+leaving every compact subinterval of $(-2,\infty)$. Passing to a
+subsequence we treat the two possible signs separately.
+
+\noindent\textbf{Case 1. Positive solutions.}
+Here $r\to+\infty$. The reciprocal $y=1/x$ has common endpoint
+value $h=1/r\to0$. By integrating its equation we obtain
+\begin{equation}\label{eq:positive}
+ y'=-u-\eps\beta_\eps-\eps f_\eps/y,\qquad
+ \int_{-1}^1 f_\eps(u)/y(u)\dd u=-2\beta_\eps .
+\end{equation}
+Inward from either endpoint, $z(t)=y(-1+t)$ or $z(t)=y(1-t)$
+satisfies on a fixed small $[0,d]$
+\[
+ z'=1-t+O(\eps)+\eps a_\eps(t)/z,\quad z(0)=h,\quad
+ 0<c_1\le a_\eps(t)\le c_2 .
+\]
+Indeed $a_\eps(t)$ equals $-f_\eps(-1+t)$ or $f_\eps(1-t)$,
+respectively. Thus $z\ge h+t/2$ and $z^2\ge2c_1\eps t$.
+Integration using the latter bound yields
+\[
+ z(t)=h+t-t^2/2+O(\eps t+\sqrt{\eps t}),\qquad
+ \int_0^d\frac{\dd t}{z(t)}=\log\frac1{h+\eps}+O(1).
+\]
+For the integral, the part up to $\eps$ is bounded by the square
+root estimate. On $[\eps,d]$ the error in replacing $1/z$ by
+$1/(h+t)$ is $O(1+\eps/t+\sqrt\eps\,t^{-3/2})$, with bounded
+integral. Freezing $f_\eps$ at the respective endpoint costs $O(1)$
+since $t/z\le2$. In the interior $[-1+d,1-d]$ we have $y\to s$
+uniformly by continuous dependence from $-1+d$. Thus the integral
+in \eqref{eq:positive} is
+\[
+ (f_\eps(-1)+f_\eps(1))\log\frac1{h+\eps}+O(1),
+\]
+which is unbounded by \eqref{eq:asym}.
+
+\noindent\textbf{Case 2. Negative solutions.}
+Now $v=-1/x>0$ satisfies
+\begin{equation}\label{eq:negative}
+ v'=u+\eps\beta_\eps-\eps f_\eps/v,\qquad
+ \int_{-1}^1 f_\eps(u)/v(u)\dd u=2\beta_\eps .
+\end{equation}
+We may assume $v(-1)=v(1)\to h\in[0,1/2]$, including the possibility
+that $r$ stays below $-2$. Since $|(v^2)'|\le C(1+v^2)$, the
+squares are bounded and equicontinuous. A subsequence of $v$
+converges uniformly to $v_0\ge0$ with $v_0'=u$ wherever $v_0>0$.
+On $(-1,0)$ each positive component extends to $-1$ by monotonicity.
+On $(0,1)$ it extends to $1$. Hence $v_0=\max(h-s,0)$.
+
+If $h<1/2$, take a closed interval of positive length near zero with
+$v_0=0$ and $u f_*(0)<0$. For small $\eps$ we have $u f_\eps(u)<0$
+there. Since $|u|$ is bounded away from zero, \eqref{eq:negative}
+gives $u v'\ge u^2/2$, contrary to uniform convergence to zero.
+If $h=1/2$ then $v_0=u^2/2$. Near zero the integrand in
+\eqref{eq:negative} has constant sign and its absolute integral
+tends to infinity by Fatou's lemma. The remaining integral is bounded,
+again a contradiction.
+\end{proof}
+
+\subsection{The geometry of the coefficient span}
+We finish by choosing the small parameters in the order needed for
+the ECT condition and the zeros of $W$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For $N\ge1$ first fix $c>0$ small, then take $\eps>0$ sufficiently
+small depending on $c$. Enlarge the compact interval of
+Lemma~\ref{lem:boundary} within $(-2,\infty)$ to include all nodes
+and zero in its interior. The return exists throughout this
+interval for small $\eps$. By Section~\ref{sec:variation}, analytic
+division gives the prescribed orders at the nodes and uniform
+convergence excludes further zeros of $F_\eps$ outside their
+neighborhoods. In \eqref{eq:actual} the factor $r\Pi_\eps(r)$ adds
+exactly two at zero, including when $m_0=2$. By
+Lemma~\ref{lem:boundary} the list is complete.
+
+We have $f_\eps'>0$ and $f_\eps'''>0$ by comparison with $u^3+u$.
+By repeated applications of Rolle's theorem with multiplicities,
+$(1,u,u^2,f_\eps)$ satisfies Definition~\ref{def:et} for every
+initial segment. Both $A$ and $B$ have simple interior zeros,
+distinct because $f_*(0)\ne0$. Every nonzero combination of $u^3+u$
+and $u$ takes both signs by oddness and independence. By compactness
+of the unit circle of coefficient pairs, this persists for
+$(f_\eps,B)$. In particular $f_\eps-3B/2$ has three simple interior
+zeros by comparison with $u^3-u/2$.
+
+To count zeros of $W$ we study $Bf_\eps'-f_\eps=-W/\eps$.
+As $\eps\to0$ this tends to $J_c(u)=2u^3+c(uP'-P)$ with
+$P(u)=p(s(u))$. All zeros of $J_c$ on $[-1,1]$ have
+$|u|=O(c^{1/3})$, and $J_c(c^{1/3}w)/c$ tends to $2w^3-p(1/2)$
+in $C^1$ on bounded sets as $c\downarrow0$. This has a unique simple
+real zero. Hence exactly one simple interior zero persists for
+small $c$ and then for small $\eps$.
+
+For $N=0$ take $A=u$, $B=2+u$ and $f=u^3$. A nonzero closed
+solution would give $\int_{-1}^1 B/x\dd u=-\int_{-1}^1 A\dd u=0$
+by integration of $(x^{-2})'$, impossible since $B>0$. Also
+$G(0)\ne0$. In both cases we undo the amplitude scaling and set
+$u=2t/T-1$. For any fixed integer $q\ge0$, the fourth generator
+$\widetilde f(t)$ can be taken arbitrarily close in $C^q[0,T]$
+to $P_3=u^3+u$ for $N\ge1$ or to $P_3=u^3$ for $N=0$. Since $P_3-(2/T)^3t^3$
+is at most quadratic in $t$, we can replace $\widetilde f$ in the same span by
+\[
+ f(t)=t^3+(T/2)^3(\widetilde f(t)-P_3),\qquad
+ \|f-t^3\|_{C^q[0,T]}<\eta
+\]
+for any given $\eta>0$. Its degree is at most $\max(3,2N-2)$.
+\end{proof}
+
+The approximation by $t^3$ allows us to enlarge the coefficient
+space without changing the equation.
+
+\begin{corollary}\label{cor:dimension}
+Fix $T>0$ and an integer $d\ge4$. For each finite prescription in
+Theorem~\ref{thm:finite} there is a $d$-dimensional polynomial space
+with an ECT basis on $[0,T]$ starting with $1$ and coefficients $A,B$
+in the space realizing exactly those fixed points and orders.
+Consequently no bound depending only on $d$ holds for the number
+of nonzero limit cycles as the space varies, even for simple cycles.
+\end{corollary}
+
+\begin{proof}
+Dimension four follows from Theorem~\ref{thm:finite}. For $d=n+1>4$
+choose $f$ as above with $q=n$ and append $t^4,\ldots,t^n$.
+The Wronskian of $1,t,\ldots,t^j$ is $\prod_{i=0}^j i!$.
+By compactness all initial Wronskians remain positive on $[0,T]$
+for sufficiently small $\eta$. For any initial segment
+$g_0,\ldots,g_j$ with $j\ge1$ we have
+\[
+ \frac{\operatorname{Wr}(g_0,\ldots,g_j)}{g_0^{j+1}}
+ =\operatorname{Wr}\big((g_1/g_0)',\ldots,(g_j/g_0)'\big).
+\]
+Thus dividing by the positive first function and differentiating
+preserves positivity of the initial Wronskians of the shorter list.
+If a nonzero linear combination has $j+1$ zeros with multiplicity,
+its quotient by $g_0$ has as many. By Rolle's theorem the derivative
+has at least $j$ zeros, counting endpoint multiplicities. It cannot
+vanish identically since the quotient has a zero. Iteration would
+give a nontrivial multiple of a positive function with a zero.
+This proves the ECT bound. Taking $m_0=2$ and arbitrarily many
+distinct nonzero points of order one proves the last assertion.
+\end{proof}

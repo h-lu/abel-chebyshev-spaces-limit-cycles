@@ -1,0 +1,22 @@
+1 master, 7 parts, 1 vector figure
+Abstract length by whitespace 137 words
+6 sections, 18 subsections, all open with prose
+70 unique labels in TeX and aux, 162 resolved references
+Navigation table agrees with compiled numbers, destinations and source lines
+A, B and C have matching theorem and proof headings
+16 citations for 6 references, all matched
+Final TeX log free of warnings, missing glyphs and overfull or underfull boxes
+11pt amsart, body layout in mm (left, width, right, top, height, bottom) 28.000 154.000 28.000 25.000 247.000 25.000
+pypdf 6.18.0, strict read, title and author match
+26 bookmarks, 115 named destinations, all label pages match
+20 A4 media and crop boxes, 24 embedded Type 1 font objects
+178 internal links matched by destination, 9 HTTPS destinations
+External destinations checked against source text only
+Figure 1 on page 4, no raster or external graphics objects
+Four directed map labels match, two stroke colors and two dashed paths
+Printed title, running heads, author, affiliation and complete AI paragraph match
+ET and ECT together on p. 1, A on p. 2, B and C on p. 3, Corollary 3.3 on p. 7
+20 unfiltered Poppler pages in raw and layout modes, no invalid characters
+Unfiltered -bbox parsed as XML, 14710 word boxes in page bounds
+Unfiltered -bbox-layout parsed as XML, 14710 word boxes in page bounds
+PDF SHA256 b06df51d196786315484ef08182b8756520b599dd6b88e7a0e43e1af05d854c2

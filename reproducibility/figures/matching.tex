@@ -1,0 +1,23 @@
+\begin{tikzpicture}[
+  font=\small, >=Stealth,
+  forward/.style={line width=1.05pt,draw=teal!82!blue,->},
+  backward/.style={line width=1.05pt,draw=orange!78!brown,
+    dash pattern=on 3.4pt off 2pt,->},
+  map/.style={midway,above,font=\small,text=black},
+  datum/.style={inner xsep=4pt,inner ysep=1pt}]
+  \node at (2.55,0) {$u=-1$};
+  \node at (6.3,0) {$u=0$};
+  \node at (10.05,0) {$u=c$};
+  \node[anchor=west] at (0,-0.94) {Outward};
+  \node[datum] (OL) at (2.55,-0.94) {$Y_L(h)$};
+  \node[datum] (OM) at (6.3,-0.94) {$h$};
+  \node[datum] (OR) at (10.05,-0.94) {$Y_R(h)$};
+  \draw[backward] (OM) -- node[map] {$Y_L$} (OL);
+  \draw[forward] (OM) -- node[map] {$Y_R$} (OR);
+  \node[anchor=west] at (0,-2.01) {Inward};
+  \node[datum] (IL) at (2.55,-2.01) {$h$};
+  \node[datum] (IM) at (6.3,-2.01) {$Y_L(h)=Y_R(k)$};
+  \node[datum] (IR) at (10.05,-2.01) {$k$};
+  \draw[forward] (IL) -- node[map] {$Y_L$} (IM);
+  \draw[backward] (IR) -- node[map] {$Y_R$} (IM);
+\end{tikzpicture}

@@ -1,0 +1,446 @@
+\section{Cycles approaching both ends of a bounded return domain}
+\label{sec:infinite}
+For Theorem~\ref{thm:infinite} we construct a single smooth
+generator by successive changes on disjoint intervals approaching
+$u=0$. We integrate outwards from $u=0$. Each change creates a contact
+on each side of the zero solution. To make the successive changes
+small in increasingly many derivatives, we also raise the order of
+agreement of the two maps at escape.
+
+\subsection{The outward maps}
+Let $a=\sqrt2$, $b=\sqrt2-1$ and $s=u^2$. On
+$-1\le u\le\sqrt{1+\kappa}$, for a small $\kappa\ge0$, set
+\begin{equation}\label{eq:smooth}
+ B=-2bu,\qquad A=-2u(as+g_j(s)),\qquad
+ j=L\ (u<0),\quad j=R\ (u>0).
+\end{equation}
+We choose $g_L,g_R$ smooth, flat at $s=0$, supported in $[0,1)$
+and small in $C^3$. Thus the two formulas for $A$ join smoothly
+at zero with the jet of $-2au^3$. Since $A'''$ stays negative,
+$(1,u,u^2,A)$ is ECT. We may assume $as/2\le as+g_j(s)\le3as/2$.
+
+For sign $\theta$ let $(\alpha_\theta,\beta_\theta)$ equal
+$(\sqrt2,1)$ for $+$ and $(1,\sqrt2)$ for $-$. We omit $\theta$
+when working on one branch. Since $\alpha-\beta=\theta b$ and
+$\alpha\beta=a$, the equation for $v=1/|x|$ in outward time is
+\begin{equation}\label{eq:out}
+ \frac{\dd v}{\dd s}=\alpha-\beta+\frac{as+g_j(s)}v,\quad
+ v(0)=h>0,\qquad Y_{j,\theta}(h)=v(S_j)
+\end{equation}
+with $S_L=1$, $S_R=1+\kappa$. At $v=s/2$ the right side exceeds
+$1/2$, so
+\[
+ v\ge s/2,\qquad h-bs\le v\le h+(b+3a)s.
+\]
+Hence both maps exist for every $h>0$, have finite positive limits
+at zero and are unbounded at infinity. Their derivatives are
+$\exp(-\int_0^{S_j}(as+g_j)/v^2\dd s)>0$. The two arcs in $u$
+have derivative zero at the join. By \eqref{eq:outmatch},
+\begin{equation}\label{eq:bounded}
+ \cD=\big(-1/Y_{L,-}(0),\,1/Y_{L,+}(0)\big).
+\end{equation}
+At either end $h\downarrow0$, so it is the amplitude at $u=0$
+that tends to infinity.
+
+\subsection{A regular coordinate at escape}
+For $g_j=0$ we can integrate \eqref{eq:out} explicitly. The resulting
+first integral also gives a coordinate in which to interpolate the
+perturbed maps. Put
+\[
+ q=\beta/\alpha,\quad \lambda=1+q,\quad C=\alpha+\beta,\qquad
+ Z=\chi_s(v)=(v-\alpha s)(v+\beta s)^q .
+\]
+Since $\partial_v\chi_s=\lambda v(v+\beta s)^{q-1}$, we obtain
+\begin{equation}\label{eq:Z}
+ \begin{aligned}
+ \frac{\dd Z}{\dd s}&=g_j(s)X_s(Z),&
+ X_s(Z)&=s^{\lambda-2}F(Z/s^\lambda),\\
+ F(\zeta)&=\lambda R^{q-1},&
+ (R-C)R^q&=\zeta,\qquad R>\beta .
+ \end{aligned}
+\end{equation}
+Here $R=(v+\beta s)/s$ for $s>0$. The derivative of $(R-C)R^q$
+is $\lambda R^{q-1}(R-\beta)>0$. This branch is analytic for
+$\zeta\ge0$ and across zero. With $g_j=0$ we have $Z=h^\lambda$,
+and $Z=0$ corresponds to $v=\alpha s$.
+
+At a finite stage the supports stay away from zero. Write
+$E_{j,\theta}(Z)$ for the final $v$ obtained from the initial
+coordinate $Z$, by \eqref{eq:Z} followed by $\chi_{S_j}^{-1}$.
+The maps are analytic near $Z=0$ with positive derivatives. Indeed,
+we may start at $v=\alpha s$ at a positive time before the first
+support and use $v\ge s/2$ thereafter. The solution stays positive
+also for nearby negative $Z$. Our inductive condition on the two
+relative maps is
+\begin{equation}\label{eq:outer}
+ \Delta_\theta=E_{L,\theta}^{-1}\circ E_{R,\theta},\qquad
+ \Delta_\theta(Z)=Z+O(Z^m),\qquad m\ge2.
+\end{equation}
+When $\kappa=0$ and both supports are empty we have $\Delta_\theta=\id$.
+For $M=2$ we choose $\kappa>0$ at the first insertion
+(Section~\ref{sec:insertion}).
+
+Choose $[\rho,2\rho]$ strictly before the old supports in outward
+time. We add to each $g_j$ a function given there by
+\begin{equation}\label{eq:dilate}
+ s=\rho t,\qquad g_j(s)=\rho p_j(t),\qquad Z=\rho^\lambda z,
+ \qquad p_j\in C^\infty_c(1,2).
+\end{equation}
+Let $T_\theta(p)$ be the transition from $1$ to $2$ for
+$\dd z/\dd t=p(t)X_t(z)$, as follows from \eqref{eq:Z}. For small
+$p$ it is analytic near $[0,1]$ and close to the identity. The new
+relative map in these units is
+\begin{equation}\label{eq:insert}
+ U_\theta^*=T_\theta(p_L)^{-1}\circ \Delta_\theta^\rho\circ T_\theta(p_R),
+ \qquad
+ \Delta_\theta^\rho(z)=\rho^{-\lambda_\theta}
+ \Delta_\theta(\rho^{\lambda_\theta}z).
+\end{equation}
+Indeed the new final map in $z$ on side $j$ is
+$z\mapsto E_{j,\theta}(\rho^{\lambda_\theta}T_\theta(p_j)(z))$.
+Taking the inverse left map after the right one gives \eqref{eq:insert}. We want $U_\theta^*-\id$ to vanish through degree
+$m$ at $0$ and to have a zero of prescribed order at $1$. The latter
+corresponds to $h=\rho$ for both signs.
+
+The coefficients of $X_t$ at zero will distinguish the two signs.
+For $F_n=[\zeta^n]F$ we have $F_0=\lambda C^{q-1}$ and
+\begin{equation}\label{eq:Fcoeff}
+ F_n=\frac{\lambda(q-1)}n[z^{n-1}](C+z)^{q-2-qn}\ne0
+ \qquad(n\ge1).
+\end{equation}
+Indeed $r=R-C$ solves $r=\zeta(C+r)^{-q}$. We use the form of
+Lagrange inversion
+\begin{equation}\label{eq:lagrange}
+ [\zeta^n]G(r(\zeta))
+ =\frac1n[z^{n-1}]G'(z)\varphi(z)^n,\qquad r=\zeta\varphi(r).
+\end{equation}
+For analytic germs with $r(0)=0$, $\varphi(0)\ne0$ and $n\ge1$,
+this follows by taking the residue of
+$\zeta^{-n}\dd G(r(\zeta))$ at zero in the two coordinates.
+Taking $G(z)=\lambda(C+z)^{q-1}$ gives \eqref{eq:Fcoeff}, whose
+exponent is negative and whose prefactor is nonzero.
+
+\subsection{A common coordinate near the zero solution}
+Earlier contacts have fixed $h>0$, so at entry to the new interval
+$z=(h/\rho)^{\lambda_\theta}\to\infty$ as $\rho\downarrow0$. For $Z>0$ put
+$\omega=\theta Z^{-1/\lambda_\theta}$ and
+$w=\theta z^{-1/\lambda_\theta}=\rho\omega$.
+At $t=1$ we have $Z=h^{\lambda_\theta}$ and $\omega=\theta/h$.
+For either sign the interpolation points are
+\[
+ \begin{array}{cccc}
+ \text{escape} & \text{new contact} & \text{earlier contact} & \text{zero solution}\\
+ h\downarrow0 & h=\rho & h=h_j>0\text{ fixed} & h\to\infty\\
+ z=0 & z=1 & w=\theta\rho/h_j & w=0 .
+ \end{array}
+\]
+To express both transitions by one analytic germ at $w=0$,
+we use $q=q_+=1/\sqrt2$ and $\lambda=1+q$ on both branches.
+The signed reciprocal $V=\theta v/\rho$ satisfies
+$V'=b+(at+p(t))/V$. Setting $(V+t)w=H(tw)$ gives
+\begin{equation}\label{eq:large}
+ (H(\tau)-C\tau)H(\tau)^q=1,\qquad H(0)=1,\qquad
+ w'=-p(t)w^3 H(tw)^{q-1}.
+\end{equation}
+For $w>0$ the first relation follows from
+$(V-\sqrt2\,t)(V+t)^q=w^{-\lambda}$. For $w<0$ the expression
+for $z$ is $(-V-t)(-V+\sqrt2\,t)^{1/q}$. Raising it to power $q$
+gives $(-V+\sqrt2\,t)(-V-t)^q=|w|^{-\lambda}$, the same relation
+for $H$. In both cases implicit differentiation gives
+$V\partial_w V=-H(tw)^{1-q}/w^3$. As $w$ is constant when $p=0$,
+the term $p/V$ gives the last equation in \eqref{eq:large}.
+
+Every $c_n=[\tau^n]H^{q-1}$ is nonzero. We have $c_0=1$.
+Writing $Y=C\tau/H=C\tau(1-Y)^{1/\lambda}$, we apply
+\eqref{eq:lagrange} to $(1-Y)^{(1-q)/\lambda}$ to obtain
+\[
+ c_n=\frac{(q-1)C^n}{\lambda n}
+ [Y^{n-1}](1-Y)^{(n-2q)/(1+q)}\qquad(n\ge1).
+\]
+The exponent is irrational since $q$ is irrational and $n\ne-2$.
+
+Denote the transition of \eqref{eq:large} by $\widehat T(p)$.
+To impose conditions that remain independent as old nodes coalesce,
+let $\gamma_1,\ldots,\gamma_d$ be a fixed real list with repetitions,
+possibly empty. Let $\mathcal L_\rho(p)$ consist of the initial
+divided differences of orders $0,\ldots,d-1$ on the nodes
+$\rho\gamma_a$ of the analytic function
+\begin{equation}\label{eq:old}
+ Q_p(w)=\frac{\widehat T(p)(w)-w}{w^3}.
+\end{equation}
+In any fixed finite-dimensional space of functions $p$, these
+differences are analytic in $p,\rho$ near $(0,0)$. Indeed the
+order-$j$ difference is
+\begin{equation*}\tag{\theequation a}\label{eq:contour}
+ \frac1{2\pi\mathrm i}\oint
+ \frac{Q_p(w)\dd w}{\prod_{a=1}^{j+1}(w-\rho\gamma_a)}
+\end{equation*}
+on a small positively oriented circle. At $\rho=0$ we obtain the
+first $d$ Taylor coefficients.
+
+\subsection{Independent variations of the two transitions}
+We first set $\Delta_\theta^\rho=\id$ in \eqref{eq:insert}. The two
+degree-one conditions at escape have proportional differentials
+at $p_L=p_R=0$. We recover the missing direction by taking a small
+common perturbation before varying the right transition alone.
+
+\begin{lemma}\label{lem:control}
+Fix the list $(\gamma_a)_{a=1}^d$ and integers $m\ge2$, $k_\pm\ge1$.
+One can choose an analytic family $p_L(\sigma,\rho)$ near $(0,0)$
+in a finite-dimensional subspace of $C^\infty_c(1,2)$ and a
+finite-dimensional subspace $\mathcal W\subset C^\infty_c(1,2)$
+with the following properties. We have $p_L(0,\rho)=0$ and
+$\mathcal L_\rho(p_L)=0$.
+For $p_R=p_L+e$, $e\in\mathcal W$, put
+\[
+ U_\theta=T_\theta(p_L)^{-1}\circ T_\theta(p_R).
+\]
+Consider the Taylor coefficients of $U_\theta-\id$ at $0$ through
+degree $m$ and at $1$ through degree $k_\theta$ for both signs,
+including constant terms, together with $\mathcal L_\rho(p_R)$.
+For sufficiently small $\sigma,\rho>0$ their differential in $e$
+at zero is an isomorphism with inverse norm $O(1/\sigma)$.
+\end{lemma}
+
+\begin{proof}
+We first identify the two proportional rows. We then choose a common
+perturbation preserving the divided differences and differentiate
+the rows along it.
+
+\noindent\textbf{Step 1. Rank at the unperturbed maps.}
+We differentiate in $e$ at $(\sigma,\rho,e)=(0,0,0)$.
+The variation of $T_\theta$ in direction $e$ is
+$\int_1^2 e(t)X_t(z)\dd t$. Thus the rows at $z=0$ are given by
+\begin{equation}\label{eq:row}
+ F_{\theta,n}t^{\lambda_\theta(1-n)-2},\qquad 0\le n\le m .
+\end{equation}
+Since $\lambda_-/\lambda_+=\sqrt2$, only the exponent $-2$ in
+\eqref{eq:row} occurs twice, at $n=1$. None is a nonnegative integer. The rows of
+the differential of $\mathcal L_0$ at $p_R=0$ are $-c_nt^n$,
+$0\le n<d$, by \eqref{eq:large}.
+
+To check independence of the rows at $z=1$ modulo these powers,
+extend a putative relation from $(1,2)$ to all $t>0$ by analyticity.
+For large $t$ expand $X_t$ by \eqref{eq:Z}. If $a_{\theta,j}$
+multiply the rows of order $j$ at $1$, then for each $n>m$ the
+coefficient of $t^{\lambda_\theta(1-n)-2}$ in the relation is
+\[
+ F_{\theta,n}\sum_{j=0}^{k_\theta}a_{\theta,j}\binom nj .
+\]
+These powers are distinct. The expansions converge and their
+exponents tend to $-\infty$, so we may compare largest remaining
+exponents successively. By \eqref{eq:Fcoeff} the polynomial in $n$
+for each sign vanishes identically, whence all $a_{\theta,j}=0$.
+After dropping one row with exponent $-2$, the family is independent.
+
+\noindent\textbf{Step 2. A common perturbation.}
+By independence of the indicated powers on $(1,2)$ we can choose
+$\phi\in C^\infty_c(1,2)$ with
+\begin{equation}\label{eq:profile}
+ \int_1^2 t^n\phi(t)\dd t=0\quad(0\le n<d),\qquad
+ \int_1^2 t^{\lambda_+-2}\phi(t)\dd t=1 .
+\end{equation}
+We add to $\sigma\phi$ a linear combination of $d$ test functions
+on which the differential of $\mathcal L_0$ at $p_L=0$ is invertible.
+By the implicit function theorem the equation $\mathcal L_\rho(p_L)=0$
+determines the coefficients analytically near $(0,0)$. They vanish
+at $\sigma=0$ and have zero $\sigma$ derivative at $(0,0)$ by
+\eqref{eq:profile}. Thus $\partial_\sigma p_L(0,0)=\phi$.
+
+\noindent\textbf{Step 3. Separation of the two degree-one rows.}
+On one branch write $P_t$ for the transition from $1$ to $t$ at
+the common function $p_L$. The variation of $U_\theta$ has kernel
+$X_t(P_t(z))/P_t'(z)$, since the derivative from $t$ to $2$ cancels
+against the derivative of the inverse transition. At $(\sigma,\rho)
+=(0,0)$ we have
+$\partial_\sigma P_t(z)=\int_1^t\phi(\tau)X_\tau(z)\dd\tau$.
+Differentiating the kernel in $\sigma$ there and then in $z$ at
+zero gives
+\begin{equation}\label{eq:bracket}
+ \int_1^t\phi(\tau)
+ \big(X_\tau(0)X_t''(0)-X_\tau''(0)X_t(0)\big)\dd\tau .
+\end{equation}
+Divide each degree-one row at $0$ by $F_{\theta,1}$ and subtract
+the minus row from the plus row. The difference is zero at
+$\sigma=0$ for every small $\rho$. Its $\sigma$ derivative at
+$(0,0)$ vanishes before the support of $\phi$. After that support
+it is a combination of the four distinct powers
+$t^{-\lambda_\theta-2}$ and $t^{\lambda_\theta-2}$ by
+\eqref{eq:bracket}. In particular the coefficient of
+$t^{-\lambda_+-2}$ is $2F_{+,0}F_{+,2}/F_{+,1}\ne0$ by
+\eqref{eq:profile}. This derivative cannot be a combination of
+the other rows, which are analytic throughout $(1,2)$.
+
+The resulting limiting functions give independent functionals on
+$C^\infty_c(1,2)$ by the fundamental lemma of the calculus of
+variations. Let $\mathcal W$ be spanned by preimages of the coordinate
+vectors. Dividing the difference row by $\sigma$ gives a matrix on
+$\mathcal W$ converging jointly as $(\sigma,\rho)\to(0,0)$ to the
+invertible limiting matrix, since that row vanished along $\sigma=0$.
+Undoing the row operations gives the asserted inverse bound.
+\end{proof}
+
+\subsection{Preserving earlier contacts at each insertion}\label{sec:insertion}
+We now restore the outer maps in \eqref{eq:insert}. At stage $n$
+let $h_j>0$, $1\le j<n$, be the distinct reciprocal amplitudes
+already chosen at $u=0$. Take as the list for $\mathcal L_\rho$
+first $M-2$ zeros and then
+\begin{equation}\label{eq:oldlist}
+ \theta/h_j\quad\text{repeated }k_{\theta,j}+1\text{ times},
+ \qquad 1\le j<n,\quad\theta=\pm1.
+\end{equation}
+Vanishing of all the differences on a half preserves the identity
+jet of its new transition through degree $M$ at $w=0$ and through
+degree $k_{\theta,j}$ at $w=\theta\rho/h_j$, by \eqref{eq:old}.
+
+For this stage write $k_\theta=k_{\theta,n}$ and set
+\[
+ N=3+\max(m,k_+,k_-),\qquad
+ \lambda_*=\min_\theta\lambda_\theta,\qquad
+ \delta=\rho^{\lambda_*(m-1)} .
+\]
+Whenever \eqref{eq:outer} holds, \eqref{eq:insert} gives
+$\Delta_\theta^\rho-\id=O(\delta)$ in $C^N(I)$ on a fixed compact
+neighborhood $I$ of $[0,1]$. Initially the supports are empty and
+$\Delta_\theta=\chi_1\circ\chi_{1+\kappa}^{-1}$. At this first
+stage take $K=1$ in Lemma~\ref{lem:insert} below. For $M\ge3$ we
+take $\kappa=0$ and the relative maps are the identity.
+For $M=2$ we need $\kappa>0$, so $\Delta_\theta(0)>0$.
+In this case we first choose $\rho$ sufficiently small for $K=1$.
+By continuity at this fixed $\rho$ we can then take $\kappa>0$
+so small that
+$\|\Delta_\theta^\rho-\id\|_{C^N(I)}\le\delta$ for both signs.
+We keep this $\kappa$ thereafter.
+
+\begin{lemma}\label{lem:insert}
+Fix $K>0$ and signs $\eta_\theta=\pm1$. For every sufficiently
+small $\rho>0$ for which
+$\max_\theta\|\Delta_\theta^\rho-\id\|_{C^N(I)}\le K\delta$
+there are $p_L,p_R\in C^\infty_c(1,2)$ of size
+$O_\ell(\delta^{1/3})$ in each fixed $C^\ell$ norm such that
+\begin{equation}\label{eq:target}
+ U_\theta^*(z)-z=
+ \begin{cases}
+  O(z^{m+1}) & (z\to0),\\
+  \eta_\theta\delta(z-1)^{k_\theta}
+      +O((z-1)^{k_\theta+1}) & (z\to1).
+ \end{cases}
+\end{equation}
+Both $\widehat T(p_L)$ and $\widehat T(p_R)$ agree with the
+identity through degree $k_{\theta,j}$ at $w=\theta\rho/h_j$ for
+\eqref{eq:oldlist}. For $M\ge3$ they satisfy
+\begin{equation}\label{eq:hat}
+ \widehat T(p_L)(w)=w+O(w^{M+1}),\qquad
+ \widehat T(p_R)(w)=w+\nu w^M+O(w^{M+1})
+\end{equation}
+at zero, where $\nu=\delta$ for $n=1$ and $\nu=0$ for $n>1$.
+\end{lemma}
+
+\begin{proof}
+Take $\sigma=\delta^{1/3}$ in Lemma~\ref{lem:control}. Set all
+divided differences to zero on both halves, with one exception.
+At the first stage for $M\ge3$ the final difference on the right
+is to be $\delta$. The nodes then consist entirely of zeros and
+the final difference is $[w^{M-3}]Q_{p_R}$. Thus these requirements
+give the desired jets by Hermite interpolation. The left conditions
+already hold.
+
+Replace $U_\theta$ in Lemma~\ref{lem:control} by $U_\theta^*$, keep
+$\mathcal L_\rho(p_R)$, and let $\Phi(e)$ be the resulting vector
+minus the targets. On a fixed small ball in $\mathcal W$ the change
+from $\Delta_\theta^\rho=\id$ is $O(\delta)$ through two derivatives
+in $e$. This follows by the chain rule in \eqref{eq:insert} and
+the $C^N(I)$ hypothesis, since the transitions and local inverses stay
+close to the identity on fixed neighborhoods of $0$ and $1$.
+The second derivatives are uniformly bounded. For the divided
+differences this follows from \eqref{eq:contour}.
+
+In particular $\Phi(0)=O(\delta)$ and $J=\Phi'(0)$ has
+$\|J^{-1}\|=O(1/\sigma)$ by Lemma~\ref{lem:control} and
+$\delta/\sigma\to0$. On the ball of radius $C_0\delta/\sigma$
+the derivative of $e\mapsto e-J^{-1}\Phi(e)$ has norm
+$O(C_0\delta/\sigma^2)=o(1)$. For fixed large $C_0$ the image
+of zero has norm at most half the radius. Contraction gives a
+solution of size $O(\delta/\sigma)$. Since $p_L=O(\sigma)$ and
+the functions lie in fixed finite-dimensional spaces at this
+stage, we obtain the stated bounds.
+\end{proof}
+
+\subsection{The limit at the interior time}
+Undoing the dilation in \eqref{eq:target} gives \eqref{eq:outer}
+with $m$ increased by one. Thus the available power of $\rho$ in
+the estimate for the perturbation increases at each stage. We use
+it to obtain smoothness at $u=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite}]
+We first choose the scales, then verify the prescribed contacts
+and the order at the zero solution.
+
+\noindent\textbf{Step 1. Convergence.}
+At stage $n\ge1$ take $m=9+n$ and
+$\eta_\theta=s_{\theta,n}(-\theta)^{k_{\theta,n}-1}$ in
+Lemma~\ref{lem:insert}. Set $h_n=\rho<1/4$, taking also
+$\rho<h_{n-1}/4$ if $n>1$. The increments in \eqref{eq:dilate},
+extended by zero, have $C^\ell$ norms bounded by a stage-dependent
+constant times
+\[
+ \rho^{1-\ell+\lambda_*(m-1)/3}.
+\]
+The exponent is positive for $0\le\ell\le\lfloor m/3\rfloor$.
+For any fixed small $\epsilon>0$ we can therefore choose $\rho$
+so that all these norms are at most $\epsilon 2^{-m}$.
+For each fixed $\ell$ the series converges in $C^\ell$, and the limit functions
+are flat at zero. For small $\epsilon$ we have $A'''<0$ and
+$as/2\le as+g_j(s)\le3as/2$ for $j=L,R$, as required for the ECT
+property and the return domain \eqref{eq:bounded}.
+
+\noindent\textbf{Step 2. Nonzero contacts.}
+Just after insertion at $\rho=h_n$ put
+$R_\theta(z)=\theta/Y_{L,\theta}(\rho z^{1/\lambda_\theta})$.
+By \eqref{eq:outmatch} and \eqref{eq:insert},
+\[
+ \Pi(R_\theta(z))=R_\theta(U_\theta^*(z))\qquad(z\text{ near }1).
+\]
+Writing $r_*=R_\theta(1)$ and using \eqref{eq:target} gives
+\[
+ \Pi(r)-r=\eta_\theta\delta R_\theta'(1)^{1-k_\theta}
+ (r-r_*)^{k_\theta}+O((r-r_*)^{k_\theta+1}).
+\]
+Since $\sgn R_\theta'(1)=-\theta$, the leading sign is $s_{\theta,n}$.
+
+A later interval at scale $\rho'$ precedes all earlier ones.
+In $w=\theta\rho'/h$ both new transitions agree with the identity
+through order $k_\theta$ at $h=h_n$. This change of variable is
+locally invertible. Both final maps therefore retain their jets
+in $h$ there, and so does the return at the same initial value. These
+identities pass to the limit by smooth dependence on $h$ in
+\eqref{eq:out}. Indeed, $v\ge\max(s/2,h-bs)$ is bounded away from
+zero near each fixed $h_n>0$. As $h_n\downarrow0$, strict increase
+of $Y_{L,\theta}$ gives monotone convergence of the initial values
+to the endpoints in \eqref{eq:bounded}.
+
+\noindent\textbf{Step 3. The origin.}
+For $M=2$ use $\int B\dd u=-b\kappa\ne0$ in \eqref{eq:reduced}.
+For $M\ge3$ let $\Psi_L,\Psi_R$ be the transitions in the original
+coordinate $\omega=Z^{-1/\lambda_+}$, initially $1/h$ on the positive
+branch. Fix $\rho=h_1$ and the corresponding $\delta$. At this first
+stage $w=\rho\omega$, so $\Psi_j(\omega)=\rho^{-1}\widehat T(p_j)(\rho\omega)$.
+By \eqref{eq:hat},
+\[
+ \Psi_L(\omega)=\omega+O(\omega^{M+1}),\qquad
+ \Psi_R(\omega)=\omega+\delta\rho^{M-1}\omega^M+O(\omega^{M+1}).
+\]
+Later insertions preserve both jets through degree $M$ by \eqref{eq:hat}.
+Both halves end at $s=1$, where the change to amplitude is
+$J(\omega)=\omega/(H(\omega)-\omega)=\omega+(1-\sqrt2)\omega^2+O(\omega^3)$ since
+$H'(0)=\sqrt2$ by \eqref{eq:large}. Thus \eqref{eq:outmatch} gives
+\[
+ \Pi=(J\circ\Psi_R)\circ(J\circ\Psi_L)^{-1}
+     =J\circ(\Psi_R\circ\Psi_L^{-1})\circ J^{-1}.
+\]
+Since $J'(0)=1$, at every stage
+$\Pi(r)-r=\delta\rho^{M-1}r^M+O(r^{M+1})$.
+The variational equations give continuity of the return jets at zero in the
+uniform norm of $A,B$. Thus $m(0)=M$ in the limit. We rescale time
+to $[0,T]$.
+\end{proof}
