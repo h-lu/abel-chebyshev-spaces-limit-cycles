@@ -2,61 +2,122 @@
 
 **Haibo Lu** · Shanghai Institute of Technology, Shanghai, China
 
-**Main result:** The sharp two-cycle bound in dimension three does not extend to a bound depending only on the dimension once the dimension reaches four. Every finite cycle configuration can be prescribed by choosing an appropriate polynomial coefficient space. With smooth coefficients, one equation can even have infinitely many isolated cycles.
+[Paper (PDF, 20 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproducibility archive](reproducibility.tar.gz) · [Checksums](SHA256SUMS)
 
-[Read the paper (20 pages)](paper.pdf) · [LaTeX](paper.tex) · [Reproducibility archive](reproducibility.tar.gz) · [SHA-256 checksums](SHA256SUMS)
+**Main result.** A common extended Chebyshev coefficient space of dimension three gives a sharp bound of two nonzero limit cycles. Starting at dimension four, there is **no bound depending only on the dimension**. In dimension four, one can prescribe every finite cycle configuration by choosing a suitable polynomial space, and construct individual smooth equations with infinitely many isolated cycles.
 
-## Which question is answered?
+## The equation and the original question
 
-The reduced Abel equation is
+Consider the reduced Abel equation
 
-**x′ = A(t)x³ + B(t)x², &nbsp; 0 ≤ t ≤ T.**
+$$
+\frac{dx}{dt}=A(t)x^3+B(t)x^2,\qquad 0\le t\le T,\quad T>0.
+$$
 
-A limit cycle means an isolated closed solution: the solution exists throughout [0,T] and its final value x(T) equals its initial value x(0). The order of the corresponding zero of the return displacement is its multiplicity. The time coefficients may have different values at the two endpoints.
+For the solution with initial value $x(0;r)=r$, define its real return domain, return map and displacement by
 
-Assume that A and B belong to the same d-dimensional extended Chebyshev (ET) space with a positive first generator. In such a space, every nonzero function has at most d − 1 zeros on [0,T), counted with multiplicity under the original criterion. An extended **complete** Chebyshev (ECT) basis satisfies the analogous bound for every initial segment of the basis.
+$$
+\begin{aligned}
+\mathcal D&=\{r\in\mathbb R:x(t;r)\text{ exists for every }t\in[0,T]\},\\
+\Pi(r)&=x(T;r),\qquad \Delta(r)=\Pi(r)-r .
+\end{aligned}
+$$
 
-Huang, Tian and Zhao proved that in dimension three there are at most **two nonzero limit cycles**, counted with multiplicity, and this bound is sharp. They asked whether the dimension alone still bounds the number in higher dimensions. Specifically, can dimension four already support arbitrarily many cycles?
+A **limit cycle** is an isolated fixed point of the return map. Its multiplicity $m(r)$ is the order of the zero of $\Delta$; its leading sign is the sign of the first nonzero Taylor coefficient. The coefficients need not be equal at the two time endpoints. Since $\Pi(0)=0$ and $\Pi'(0)=1$, the zero solution is counted separately.
 
-**The answer is yes.** This paper constructs the four-dimensional common space spanned by 1, t, t², and f(t), with 1 as its positive first generator. It proves that no finite bound depending only on d exists for any fixed d ≥ 4. The constructed spaces even have the stronger ECT property on the entire closed interval [0,T].
+Suppose $A,B$ belong to a common $d$-dimensional extended Chebyshev (ET) space with a positive first generator. Every nonzero function in the space has at most $d-1$ zeros on $[0,T)$, counted with multiplicity. An extended **complete** Chebyshev (ECT) basis satisfies the corresponding zero bound for every initial segment. Our constructions have the stronger ECT property on the closed interval.
 
-## Main theorems and what each proves
+Huang, Tian and Zhao proved the sharp bound of two nonzero limit cycles, counted with multiplicity, in dimension three. They asked: **does a bound depending only on $d$ exist when $d\ge 4$?**
 
-| Result | Precise conclusion |
-| --- | --- |
-| **Theorem A — Exact finite prescription** | For any finite list of distinct nonzero real initial values, any positive multiplicities at those values, and any multiplicity at zero of at least two, choose a polynomial f and coefficients A and B in its four-dimensional ECT space. The prescribed list then gives **all** the nonzero closed initial values, with exactly the prescribed multiplicities. The space may vary with the list. |
-| **Corollary 3.3 — Every fixed dimension d ≥ 4** | Extend the construction to an ECT polynomial space of any prescribed dimension d ≥ 4. Consequently, the number of simple nonzero cycles is unbounded as the coefficient space varies, even while its dimension remains fixed. |
-| **Theorem B — Infinite sequences at finite boundaries** | Construct one smooth-coefficient Abel equation in a four-dimensional ECT space with a bounded return domain. Prescribed sequences of isolated cycles of both signs accumulate at the two endpoints, with prescribed orders and leading signs. Other closed solutions may occur. |
-| **Theorem C — Complete infinite sequence at infinity** | Construct a different smooth-coefficient Abel equation in a four-dimensional ECT space, real analytic in time on [0,T), with return domain equal to the whole real line. Zero is double; all nonzero closed initial values are exactly one positive increasing sequence tending to infinity. Their multiplicities and strict lower bounds on their positions can be prescribed. The leading signs follow from the cumulative multiplicities. |
+## Theorem A and Corollary 3.3 — Exact finite prescription and unboundedness
 
-For example, Theorem A ensures that a polynomial-coefficient equation can be constructed with exactly three nonzero closed initial values −2, 1 and 3, having multiplicities 1, 2 and 3 respectively, and a double zero solution. The same theorem applies to arbitrarily long finite lists. This is an existence theorem for a suitably chosen space and equation, not a numerical claim about a particular preassigned polynomial.
+Fix $T>0$. Theorem A allows an arbitrary finite list of distinct nonzero real numbers $r_1,\ldots,r_k$ and integers $m_0\ge2$, $m_i\ge1$. Put
 
-## How this differs from the classical Smale–Pugh and Hilbert problems
+$$
+N=m_0-2+\sum_{i=1}^{k}m_i.
+$$
 
-The new bound concerns **dimension**, not polynomial degree. In the finite construction each prescribed list can require a different fourth polynomial f, and its degree is allowed to increase. Thus the result does **not** settle a cycle bound when the coefficient space is fixed in advance, or when the degrees of A and B in time are bounded in advance. Those fixed-degree questions in the classical polynomial Abel (Smale–Pugh) setting remain distinct. Likewise, it is not a claimed solution of the planar fixed-degree polynomial vector-field problem in Hilbert's sixteenth problem.
+There is a polynomial $f$ of degree at most $\max(3,2N-2)$ such that
 
-The two infinite-cycle results use **smooth** coefficients under the stated hypotheses; the paper does not assert infinitely many isolated cycles for one polynomial-coefficient equation. All general claims rely on analytical proofs, not merely finite numerical tests.
+$$
+\begin{gathered}
+V=\operatorname{span}(1,t,t^2,f(t)),\qquad (1,t,t^2,f(t))\ \text{is ECT on }[0,T],\\
+A,B\in V,\qquad
+\operatorname{Fix}(\Pi)=\{0,r_1,\ldots,r_k\},\\
+m(0)=m_0,\qquad m(r_i)=m_i\quad(1\le i\le k).
+\end{gathered}
+$$
 
-## Origin of the question
+Thus the prescribed list is **complete**: no other nonzero closed initial values occur anywhere in the real return domain. For example, one may prescribe exactly the three nonzero initial values $-2,1,3$ with orders $1,2,3$, respectively, and a double origin. The same theorem works for arbitrarily long lists.
+
+**Corollary 3.3** extends this finite prescription to a polynomial space of every fixed dimension $d\ge4$ (with ECT basis starting at 1). In particular,
+
+$$
+\forall d\ge4,\ \forall K\ge1,\quad
+\exists V_d\subset\mathbb R[t],\ \dim V_d=d,\quad
+A,B\in V_d:\quad
+\#\{\text{simple nonzero limit cycles}\}\ge K.
+$$
+
+The dimension remains fixed, but the coefficient space can depend on the list.
+
+## Theorem B — Infinite sequences at finite boundaries
+
+For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\{-1,1\}$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ in the four-dimensional ECT setting above, with bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
+
+$$
+\begin{gathered}
+\alpha<\cdots<r_{-,2}<r_{-,1}<0<r_{+,1}<r_{+,2}<\cdots<\beta,\\
+r_{-,n}\downarrow\alpha,\qquad r_{+,n}\uparrow\beta,\qquad m(0)=M,\\
+m(r_{\theta,n})=k_{\theta,n},\qquad
+\operatorname{leading\ sign}(r_{\theta,n})=s_{\theta,n}.
+\end{gathered}
+$$
+
+Both sequences consist of isolated closed initial values. They approach the finite endpoints of the open real return domain, not an interior point. This is a **subsequence prescription**; other limit cycles may intervene.
+
+## Theorem C — A complete infinite sequence on the real return domain
+
+For any positive integers $k_n$ and real numbers $L_n>0$, there is a different four-dimensional ECT construction with $f,A,B$ smooth on $[0,T]$ and real analytic on $[0,T)$, such that
+
+$$
+\begin{gathered}
+\mathcal D=\mathbb R,\qquad m(0)=2,\qquad
+\operatorname{Fix}(\Pi)=\{0\}\cup\{r_n:n\ge1\},\\
+0<r_1<r_2<\cdots\to+\infty,\qquad r_n>L_n,\qquad
+m(r_n)=k_n,\\
+\operatorname{leading\ sign}(r_n)=(-1)^{k_1+\cdots+k_n}.
+\end{gathered}
+$$
+
+One equation realizes the **entire** list of nonzero fixed points; there are no negative or additional nonzero fixed points. The construction chooses their locations subject to the prescribed strict lower bounds, rather than prescribing the locations themselves. Here the coefficients are strictly increasing with distinct simple interior zeros, and $A$ is affine.
+
+## What these results do and do not establish
+
+- **Dimension versus degree.** In the polynomial finite prescription, $V$ varies with the data and the degree of $f$ may grow. None of these statements gives unlimited cycles in every fixed coefficient space or establishes a fixed-degree polynomial Abel bound of the classical Smale–Pugh type.
+- **Polynomial versus smooth.** Theorem A concerns finite lists and polynomial coefficients. Theorems B and C each construct a single smooth-coefficient equation with infinitely many isolated cycles; they do not claim a single polynomial-coefficient equation with infinitely many cycles.
+- **Abel versus planar polynomial systems.** A dimension-only obstruction for reduced Abel equations is not an asserted resolution of Hilbert's sixteenth problem for planar polynomial vector fields of fixed degree.
+
+The general results are established analytically, not by finite numerical experiments.
+
+## Sources of the open question
 
 - J. Huang, R. Tian and Y. Zhao, *A Chebyshev criterion for at most two non-zero limit cycles in Abel equations*, Nonlinearity 39 (2026), 015030. [DOI](https://doi.org/10.1088/1361-6544/ae3b8f) · [arXiv:2506.14091v2](https://arxiv.org/abs/2506.14091v2), question after Theorem 4.
 - J. Huang, R. Tian and Y. Zhao, *On the number of limit cycles in generalized Abel equations with coefficients having the Chebyshev property*, Canadian Journal of Mathematics, accepted manuscript (2026). [DOI](https://doi.org/10.4153/S0008414X26102867) · [arXiv:2608.15618v1](https://arxiv.org/abs/2608.15618v1), Problem 1.
 
 ## Reproducibility
 
-The [complete archive](reproducibility.tar.gz) includes the modular LaTeX sources, standalone TeX, proof guide, exact symbolic checks and a reproducible twelve-root rational example. The [computational guide](reproducibility/evidence/README.md) identifies what each calculation verifies and its limitations. The proof of the general construction appears in the paper.
+The [complete archive](reproducibility.tar.gz) contains the modular LaTeX, standalone TeX, proof map and exact symbolic checks. It includes an independently isolating twelve-root rational example; the [computational guide](reproducibility/evidence/README.md) explains the scope of each computation. The proofs of arbitrary finite and infinite prescriptions are in the paper.
 
-Download the three publication files and the checksum file, then run:
+Download the three publication files and checksum file, then run:
 
-```sh
-sha256sum -c SHA256SUMS
-tar -xzf reproducibility.tar.gz
-cd abel-mainline-a4-20261227
-make verify
-make reproduce
-```
+    sha256sum -c SHA256SUMS
+    tar -xzf reproducibility.tar.gz
+    cd abel-mainline-a4-20261227
+    make verify
+    make reproduce
 
-See the [reproduction instructions](reproducibility/README.md) for dependencies, byte comparisons and optional computations. The expanded archive is also provided in the repository under [reproducibility/](reproducibility/).
+See [the reproduction instructions](reproducibility/README.md) for dependencies, optional calculations and byte-level validation. The expanded source archive is available in [reproducibility/](reproducibility/).
 
 ## Citation
 
@@ -68,4 +129,4 @@ OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and ch
 
 ## License
 
-The manuscript, its LaTeX source and original scholarly figures are made available under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+The manuscript, its LaTeX source and original scholarly figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
