@@ -18,7 +18,7 @@ For the solution with initial value $x(0;r)=r$, define its real return domain, r
 
 $$
 \begin{aligned}
-\mathcal D&=\{r\in\mathbb R:x(t;r)\text{ exists for every }t\in[0,T]\},\\
+\mathcal D&=\lbrace r\in\mathbb R:x(t;r)\text{ exists for every }t\in[0,T]\rbrace,\\
 \Pi(r)&=x(T;r),\qquad \Delta(r)=\Pi(r)-r .
 \end{aligned}
 $$
@@ -43,7 +43,7 @@ $$
 \begin{gathered}
 V=\operatorname{span}(1,t,t^2,f(t)),\qquad (1,t,t^2,f(t))\ \text{is ECT on }[0,T],\\
 A,B\in V,\qquad
-\operatorname{Fix}(\Pi)=\{0,r_1,\ldots,r_k\},\\
+\operatorname{Fix}(\Pi)=\lbrace 0,r_1,\ldots,r_k\rbrace,\\
 m(0)=m_0,\qquad m(r_i)=m_i\quad(1\le i\le k).
 \end{gathered}
 $$
@@ -56,14 +56,14 @@ $$
 \forall d\ge4,\ \forall K\ge1,\quad
 \exists V_d\subset\mathbb R[t],\ \dim V_d=d,\quad
 A,B\in V_d:\quad
-\#\{\text{simple nonzero limit cycles}\}\ge K.
+\operatorname{card}\,\lbrace\text{simple nonzero limit cycles}\rbrace\ge K.
 $$
 
 The dimension remains fixed, but the coefficient space can depend on the list.
 
 ## Theorem B — Infinite sequences at finite boundaries
 
-For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\{-1,1\}$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ in the four-dimensional ECT setting above, with bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
+For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ in the four-dimensional ECT setting above, with bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
 
 $$
 \begin{gathered}
@@ -83,7 +83,7 @@ For any positive integers $k_n$ and real numbers $L_n>0$, there is a different f
 $$
 \begin{gathered}
 \mathcal D=\mathbb R,\qquad m(0)=2,\qquad
-\operatorname{Fix}(\Pi)=\{0\}\cup\{r_n:n\ge1\},\\
+\operatorname{Fix}(\Pi)=\lbrace 0\rbrace\cup\lbrace r_n:n\ge1\rbrace,\\
 0<r_1<r_2<\cdots\to+\infty,\qquad r_n>L_n,\qquad
 m(r_n)=k_n,\\
 \operatorname{leading\ sign}(r_n)=(-1)^{k_1+\cdots+k_n}.
