@@ -132,4 +132,10 @@ OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and ch
 
 ## License
 
-The manuscript, its LaTeX source and original scholarly figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+The manuscript, its LaTeX source and original scholarly figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [PAPER-LICENSE.md](PAPER-LICENSE.md). The original Lean code is licensed under [Apache-2.0](LICENSE); see [license scope](LICENSE-SCOPE.md).
+
+## Lean formalization
+
+The four principal results (Theorems A, B, C and Corollary 3.3) have complete [Lean proofs](formalization/Solution.lean). The [formalization guide](formalization/README.md) describes the exact theorem correspondence, software scope, and local verification evidence. The [source manifest](formalization/LEAN-SOURCES.sha256) pins the proof, comparison statements and build inputs.
+
+[![Lean formal verification](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/workflows/lean.yml)

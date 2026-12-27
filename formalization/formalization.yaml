@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: "Limit cycles of Abel equations in Chebyshev spaces of dimension four and higher"
+  description: >-
+    Complete Lean proofs of exact finite closed-solution prescriptions and
+    coefficient geometry for Abel equations in four-dimensional Chebyshev
+    spaces, of smooth constructions realizing infinite sequences on bounded
+    and whole-real return domains, and of the absence of a dimension-only
+    bound for polynomial coefficient spaces of any fixed dimension at least four.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS]
+  msc2020: ["34C07", "34C25"]
+sources:
+  - title: "Limit cycles of Abel equations in Chebyshev spaces of dimension four and higher"
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    id: "https://doi.org/10.5281/zenodo.25674177"
+    location: "Theorems A, B and C (pp. 2–3) and Corollary 3.3 (pp. 7–8) of the 20-page PDF"
+    note: >-
+      Hexagon 2612.08974v1. The immutable source PDF is
+      https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/blob/d57a417a91b0ceca059106d58418373ba0b92a20/paper.pdf .
+status:
+  scope: >-
+    Four exact principal results. Theorem A retains the full list and all
+    optional simultaneous geometry; Theorem B allows intervening cycles;
+    Theorem C gives the exhaustive positive sequence on the full real return domain;
+    Corollary 3.3 allows the polynomial space and degrees to vary.
+    Challenge contains the four comparison-side placeholders; the proof side
+    is independent of Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - {declaration: AbelChebyshev.theoremA, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: AbelChebyshev.theoremB, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: AbelChebyshev.theoremC, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: AbelChebyshev.corollary33, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: >-
+        Statement preparation, independent semantic review, complete proof
+        development and local checks using Lean 4.36.0 and pinned Mathlib.
+  notes: >-
+    AI-assisted mathematical formalization and verification. Two local
+    independent build environments checked exact statement correspondence and
+    performed LeanChecker, verified Con-Ron and NanoDa export replays.
+alignment:
+  namespace: AbelChebyshev
+  statements:
+    - {source: Theorem A, lean: AbelChebyshev.theoremA, module: Solution, status: proved}
+    - {source: Theorem B, lean: AbelChebyshev.theoremB, module: Solution, status: proved}
+    - {source: Theorem C, lean: AbelChebyshev.theoremC, module: Solution, status: proved}
+    - {source: Corollary 3.3, lean: AbelChebyshev.corollary33, module: Solution, status: proved}
+review:
+  status: Independent local semantic audit and local proof verification completed
+  notes: >-
+    The semantic audit verified all four statements before proof development.
+    Two clean local builds, fresh module replay, exact type and shared
+    definition comparisons and three proof export checkers succeeded.
+    The separate official workflow reports protected mechanical verification.
