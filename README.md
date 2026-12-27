@@ -2,7 +2,7 @@
 
 **Haibo Lu** · Shanghai Institute of Technology, Shanghai, China
 
-[Paper (PDF, 20 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproducibility archive](reproducibility.tar.gz) · [Checksums](SHA256SUMS)
+[Paper (PDF, 20 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproducibility archive](reproducibility.tar.gz) · [Checksums](SHA256SUMS) · [Zenodo (DOI)](https://doi.org/10.5281/zenodo.25674177) · [Hexagon (2612.08974v1)](https://hexagonmath.org/2612.08974v1)
 
 **Main result.** A common extended Chebyshev coefficient space of dimension three gives a sharp bound of two nonzero limit cycles. Starting at dimension four, there is **no bound depending only on the dimension**. In dimension four, one can prescribe every finite cycle configuration by choosing a suitable polynomial space, and construct individual smooth equations with infinitely many isolated cycles.
 
