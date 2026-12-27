@@ -23,7 +23,7 @@ $$
 \end{aligned}
 $$
 
-A **limit cycle** is an isolated fixed point of the return map. Its multiplicity $m(r)$ is the order of the zero of $\Delta$; its leading sign is the sign of the first nonzero Taylor coefficient. The coefficients need not be equal at the two time endpoints. Since $\Pi(0)=0$ and $\Pi'(0)=1$, the zero solution is counted separately.
+A **limit cycle** is an isolated fixed point of the return map. Its multiplicity $m(r)$ is the order of the zero of $\Delta$; its leading sign $\sigma(r)$ is the sign of the first nonzero Taylor coefficient. The coefficients need not be equal at the two time endpoints. Since $\Pi(0)=0$ and $\Pi'(0)=1$, the zero solution is counted separately.
 
 Suppose $A,B$ belong to a common $d$-dimensional extended Chebyshev (ET) space with a positive first generator. Every nonzero function in the space has at most $d-1$ zeros on $[0,T)$, counted with multiplicity. An extended **complete** Chebyshev (ECT) basis satisfies the corresponding zero bound for every initial segment. Our constructions have the stronger ECT property on the closed interval.
 
@@ -41,9 +41,9 @@ There is a polynomial $f$ of degree at most $\max(3,2N-2)$ such that
 
 $$
 \begin{gathered}
-V=\operatorname{span}(1,t,t^2,f(t)),\qquad (1,t,t^2,f(t))\ \text{is ECT on }[0,T],\\
+V=\mathrm{span}(1,t,t^2,f(t)),\qquad (1,t,t^2,f(t))\ \text{is ECT on }[0,T],\\
 A,B\in V,\qquad
-\operatorname{Fix}(\Pi)=\lbrace 0,r_1,\ldots,r_k\rbrace,\\
+\mathrm{Fix}(\Pi)=\lbrace 0,r_1,\ldots,r_k\rbrace,\\
 m(0)=m_0,\qquad m(r_i)=m_i\quad(1\le i\le k).
 \end{gathered}
 $$
@@ -56,21 +56,21 @@ $$
 \forall d\ge4,\ \forall K\ge1,\quad
 \exists V_d\subset\mathbb R[t],\ \dim V_d=d,\quad
 A,B\in V_d:\quad
-\operatorname{card}\lbrace\text{simple nonzero limit cycles}\rbrace\ge K.
+\mathrm{card}\lbrace\text{simple nonzero limit cycles}\rbrace\ge K.
 $$
 
 The dimension remains fixed, but the coefficient space can depend on the list.
 
 ## Theorem B — Infinite sequences at finite boundaries
 
-For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ on the closed time interval, with $(1,t,t^2,f)$ ECT and both coefficients in its span. Their equation has a bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
+For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ on the closed time interval, with $(1,t,t^2,f)$ ECT and both coefficients in its span. Their equation has a bounded return domain $\mathcal D=(\alpha,\beta)$ and realizes two infinite sequences:
 
 $$
 \begin{gathered}
 \alpha<\cdots<r_{-,2}<r_{-,1}<0<r_{+,1}<r_{+,2}<\cdots<\beta,\\
 r_{-,n}\downarrow\alpha,\qquad r_{+,n}\uparrow\beta,\qquad m(0)=M,\\
 m(r_{\theta,n})=k_{\theta,n},\qquad
-\operatorname{leading\ sign}(r_{\theta,n})=s_{\theta,n}.
+\sigma(r_{\theta,n})=s_{\theta,n}.
 \end{gathered}
 $$
 
@@ -83,10 +83,10 @@ For any positive integers $k_n$ and real numbers $L_n>0$, there is a different c
 $$
 \begin{gathered}
 \mathcal D=\mathbb R,\qquad m(0)=2,\qquad
-\operatorname{Fix}(\Pi)=\lbrace 0\rbrace\cup\lbrace r_n:n\ge1\rbrace,\\
+\mathrm{Fix}(\Pi)=\lbrace 0\rbrace\cup\lbrace r_n:n\ge1\rbrace,\\
 0<r_1<r_2<\cdots\to+\infty,\qquad r_n>L_n,\qquad
 m(r_n)=k_n,\\
-\operatorname{leading\ sign}(r_n)=(-1)^{k_1+\cdots+k_n}.
+\sigma(r_n)=(-1)^{k_1+\cdots+k_n}.
 \end{gathered}
 $$
 
