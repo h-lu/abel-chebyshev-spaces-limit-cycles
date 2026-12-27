@@ -56,14 +56,14 @@ $$
 \forall d\ge4,\ \forall K\ge1,\quad
 \exists V_d\subset\mathbb R[t],\ \dim V_d=d,\quad
 A,B\in V_d:\quad
-\operatorname{card}\,\lbrace\text{simple nonzero limit cycles}\rbrace\ge K.
+\operatorname{card}\lbrace\text{simple nonzero limit cycles}\rbrace\ge K.
 $$
 
 The dimension remains fixed, but the coefficient space can depend on the list.
 
 ## Theorem B — Infinite sequences at finite boundaries
 
-For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ in the four-dimensional ECT setting above, with bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
+For arbitrary $T>0$, $M\ge2$, prescribed positive orders $k_{\theta,n}$ and signs $s_{\theta,n}\in\lbrace-1,1\rbrace$, where $\theta=\pm1$, there are **smooth** functions $f,A,B$ on the closed time interval, with $(1,t,t^2,f)$ ECT and both coefficients in its span. Their equation has a bounded return domain $\mathcal D=(\alpha,\beta)$, that realize two infinite sequences:
 
 $$
 \begin{gathered}
@@ -78,7 +78,7 @@ Both sequences consist of isolated closed initial values. They approach the fini
 
 ## Theorem C — A complete infinite sequence on the real return domain
 
-For any positive integers $k_n$ and real numbers $L_n>0$, there is a different four-dimensional ECT construction with $f,A,B$ smooth on $[0,T]$ and real analytic on $[0,T)$, such that
+For any positive integers $k_n$ and real numbers $L_n>0$, there is a different construction with $(1,t,t^2,f)$ ECT on $[0,T]$, with both coefficients in its span, and with $f,A,B$ smooth on $[0,T]$ and real analytic on $[0,T)$, such that
 
 $$
 \begin{gathered}
