@@ -1,5 +1,9 @@
 # Limit cycles of Abel equations in Chebyshev spaces of dimension four and higher
 
+[![Lean formal verification](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/runs/52093997377)
+
+**Formalization scope:** Theorems A, B, C and Corollary 3.3: all four principal targets passed official verification. [official run](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/runs/52093997377).
+
 **Haibo Lu** · Shanghai Institute of Technology, Shanghai, China
 
 [Paper (PDF, 20 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproducibility archive](reproducibility.tar.gz) · [Checksums](SHA256SUMS) · [Zenodo (DOI)](https://doi.org/10.5281/zenodo.25674177) · [Hexagon (2612.08974v1)](https://hexagonmath.org/2612.08974v1)
@@ -138,4 +142,4 @@ The manuscript, its LaTeX source and original scholarly figures are licensed und
 
 The four principal results (Theorems A, B, C and Corollary 3.3) have complete [Lean proofs](formalization/Solution.lean). The [formalization guide](formalization/README.md) describes the exact theorem correspondence, software scope, and local verification evidence. The [source manifest](formalization/LEAN-SOURCES.sha256) pins the proof, comparison statements and build inputs.
 
-[![Lean formal verification](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/abel-chebyshev-spaces-limit-cycles/actions/workflows/lean.yml)
+
